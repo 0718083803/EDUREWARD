@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" role="img" aria-labelledby="balance-title balance-desc">
+  <title id="balance-title">A balanced scale showing 4x plus 7 equals 31</title>
+  <desc id="balance-desc">The left side of the balance holds 4x plus 7 and the right side holds 31. Because the scale is level, both sides have the same value.</desc>
+  <rect width="640" height="300" rx="20" fill="#f4f6f9"/>
+  <rect x="299" y="76" width="42" height="148" rx="10" fill="#445974"/>
+  <rect x="214" y="216" width="212" height="16" rx="8" fill="#0f1a28"/>
+  <rect x="126" y="83" width="388" height="12" rx="6" fill="#0d8b83"/>
+  <circle cx="320" cy="89" r="17" fill="#0f1a28"/>
+  <circle cx="320" cy="89" r="6" fill="#7adfd0"/>
+  <path d="M146 95l-22 60h44z" fill="#58708d"/>
+  <path d="M494 95l-22 60h44z" fill="#58708d"/>
+  <rect x="104" y="152" width="84" height="10" rx="5" fill="#0f1a28"/>
+  <rect x="452" y="152" width="84" height="10" rx="5" fill="#0f1a28"/>
+  <text x="146" y="128" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="27" font-weight="700" fill="#0f1a28">4x + 7</text>
+  <text x="494" y="128" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="27" font-weight="700" fill="#0f1a28">31</text>
+  <text x="320" y="269" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" letter-spacing="1.4" fill="#58708d">BOTH SIDES STAY EQUAL</text>
+  <text x="320" y="40" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#0d8b83">THE GOLDEN RULE</text>
+</svg>

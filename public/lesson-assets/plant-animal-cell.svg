@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 430" role="img" aria-labelledby="cell-title cell-desc">
+  <title id="cell-title">Plant cell and animal cell compared</title>
+  <desc id="cell-desc">A labelled diagram comparing a rectangular plant cell, which has a cell wall, chloroplasts and a large vacuole, with a rounded animal cell, which has no cell wall or chloroplasts.</desc>
+  <rect width="820" height="430" rx="20" fill="#f4f6f9"/>
+
+  <text x="205" y="38" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#0f1a28">PLANT CELL</text>
+  <text x="615" y="38" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#0f1a28">ANIMAL CELL</text>
+
+  <!-- plant cell wall -->
+  <rect x="55" y="70" width="300" height="270" rx="18" fill="#dcefe4" stroke="#2f7d5b" stroke-width="14"/>
+  <!-- plant membrane -->
+  <rect x="72" y="87" width="266" height="236" rx="12" fill="#eaf6ee" stroke="#5aa77f" stroke-width="4"/>
+  <!-- vacuole -->
+  <ellipse cx="205" cy="205" rx="86" ry="78" fill="#bfe3f5" stroke="#5b9fc4" stroke-width="3"/>
+  <text x="205" y="210" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#1d5c7a">vacuole</text>
+  <!-- nucleus -->
+  <circle cx="126" cy="137" r="34" fill="#c9b8ea" stroke="#6b55a3" stroke-width="3"/>
+  <circle cx="126" cy="137" r="12" fill="#6b55a3" opacity="0.55"/>
+  <text x="126" y="180" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#4a3a78">nucleus</text>
+  <!-- chloroplasts -->
+  <ellipse cx="278" cy="128" rx="27" ry="14" transform="rotate(-22 278 128)" fill="#79c46b" stroke="#3f8a37" stroke-width="2"/>
+  <ellipse cx="292" cy="256" rx="27" ry="14" transform="rotate(24 292 256)" fill="#79c46b" stroke="#3f8a37" stroke-width="2"/>
+  <ellipse cx="128" cy="282" rx="27" ry="14" transform="rotate(-15 128 282)" fill="#79c46b" stroke="#3f8a37" stroke-width="2"/>
+  <text x="292" y="292" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#2f6b2a">chloroplasts</text>
+  <!-- plant labels -->
+  <line x1="55" y1="70" x2="28" y2="54" stroke="#58708d" stroke-width="2"/>
+  <text x="26" y="46" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#445974">cell wall</text>
+  <line x1="72" y1="323" x2="44" y2="356" stroke="#58708d" stroke-width="2"/>
+  <text x="42" y="372" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#445974">cell membrane</text>
+
+  <!-- animal cell membrane -->
+  <path d="M540 82 C610 68, 688 104, 704 172 C720 244, 674 318, 602 330 C530 342, 470 300, 458 228 C446 156, 476 96, 540 82 Z"
+        fill="#fdeee4" stroke="#c77b4b" stroke-width="7"/>
+  <!-- animal nucleus -->
+  <circle cx="612" cy="169" r="40" fill="#c9b8ea" stroke="#6b55a3" stroke-width="3"/>
+  <circle cx="612" cy="169" r="14" fill="#6b55a3" opacity="0.55"/>
+  <text x="612" y="222" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#4a3a78">nucleus</text>
+  <!-- mitochondria -->
+  <ellipse cx="527" cy="235" rx="31" ry="15" transform="rotate(18 527 235)" fill="#f0b28a" stroke="#b06a3f" stroke-width="2"/>
+  <path d="M506 235h42" stroke="#b06a3f" stroke-width="2" stroke-dasharray="4 3"/>
+  <ellipse cx="620" cy="275" rx="31" ry="15" transform="rotate(-20 620 275)" fill="#f0b28a" stroke="#b06a3f" stroke-width="2"/>
+  <text x="527" y="270" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#8a4d2a">mitochondria</text>
+  <!-- cytoplasm label -->
+  <text x="560" y="320" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#8a4d2a">cytoplasm</text>
+
+  <text x="410" y="410" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#58708d">Plant cells have a cell wall, chloroplasts and a large permanent vacuole. Animal cells do not.</text>
+</svg>

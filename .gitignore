@@ -1,0 +1,14 @@
+node_modules/
+data/*.db
+data/*.db-shm
+data/*.db-wal
+.env
+*.log
+
+audit/
+EDUREWARD/
+EDUREWARD_FULL_APPLICATION_AUDIT.md
+dist/
+docs/screenshots/
+*.db-shm
+*.db-wal

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 420" role="img" aria-labelledby="geo-title geo-desc">
+  <title id="geo-title">Schematic of altitude and rainfall across Zimbabwe</title>
+  <desc id="geo-desc">A schematic cross-section from the Lowveld in the south to the Central Highveld and the Eastern Highlands. Moist air from the east rises over the highlands, cools and produces orographic rainfall. The diagram is not to scale.</desc>
+  <rect width="840" height="420" rx="20" fill="#eef5f9"/>
+
+  <!-- sky -->
+  <rect x="0" y="0" width="840" height="300" fill="#dceef8"/>
+  <!-- land profile -->
+  <path d="M0 330 L80 318 L170 312 L260 280 L340 238 L430 210 L520 190 L610 160 L700 120 L760 78 L840 60 L840 360 L0 360 Z"
+        fill="#d9c7a1" stroke="#9a7f4f" stroke-width="3"/>
+  <path d="M0 330 L80 318 L170 312 L260 280 L340 238 L430 210 L520 190 L610 160 L700 120 L760 78 L840 60"
+        fill="none" stroke="#6f5b35" stroke-width="4"/>
+
+  <!-- rain arrows over highlands -->
+  <g stroke="#2f7fb0" stroke-width="3" stroke-linecap="round">
+    <line x1="690" y1="96" x2="676" y2="140"/>
+    <line x1="716" y1="86" x2="702" y2="130"/>
+    <line x1="742" y1="78" x2="728" y2="122"/>
+    <line x1="768" y1="72" x2="754" y2="116"/>
+  </g>
+  <!-- moist air arrow from east -->
+  <path d="M835 190 C800 205, 770 198, 742 176" fill="none" stroke="#1d6f92" stroke-width="4" stroke-linecap="round"/>
+  <path d="M742 176 l16 -4 l-8 14 z" fill="#1d6f92"/>
+  <text x="746" y="218" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#1d6f92">moist air from the east</text>
+
+  <!-- zone brackets -->
+  <line x1="30" y1="344" x2="230" y2="344" stroke="#58708d" stroke-width="2"/>
+  <line x1="260" y1="344" x2="600" y2="344" stroke="#58708d" stroke-width="2"/>
+  <line x1="640" y1="344" x2="810" y2="344" stroke="#58708d" stroke-width="2"/>
+  <text x="130" y="366" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#445974">Lowveld (approx. 400–600 m)</text>
+  <text x="430" y="366" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#445974">Central Highveld (approx. 1,200–1,500 m)</text>
+  <text x="725" y="366" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#445974">Eastern Highlands (above 1,800 m)</text>
+
+  <!-- place labels -->
+  <circle cx="350" cy="232" r="5" fill="#b4462f"/>
+  <text x="350" y="222" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#7a2c1e">Harare</text>
+  <circle cx="180" cy="314" r="5" fill="#b4462f"/>
+  <text x="180" y="304" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#7a2c1e">Chiredzi area</text>
+
+  <text x="420" y="28" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#0f1a28">ALTITUDE AND RELIEF RAINFALL — SCHEMATIC, NOT TO SCALE</text>
+</svg>
