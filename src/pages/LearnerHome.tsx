@@ -52,9 +52,7 @@ export function LearnerHome() {
               <span className="text-brand-300"> {t('home.heroTitle2')}</span>
             </h1>
             <p className="mt-3 max-w-xl text-sm leading-relaxed text-ink-200 sm:text-[15px]">
-              EduReward turns verified learning outcomes into sponsored data rewards. Sponsors fund campaigns;
-              learners prove what they learned; and every reward is traceable from budget reservation to delivery
-              confirmation.
+              {t('home.heroDescription')}
             </p>
             <div className="mt-4 inline-flex max-w-xl flex-wrap items-center gap-2 rounded-xl border border-brand-400/25 bg-brand-500/10 px-3.5 py-2 text-[11.5px] font-medium leading-snug text-brand-100">
               {t('home.zwStrip')}
@@ -123,6 +121,22 @@ export function LearnerHome() {
             <p className="mt-3 text-[10px] leading-relaxed text-ink-400">
               Illustrative flow. The live campaign figures below come from the application database.
             </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="mt-8 rounded-2xl border border-brand-100 bg-brand-50/60 p-5 sm:p-6">
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-brand-700">
+              {t('home.zimbabweTitle')}
+            </p>
+            <p className="mt-2 max-w-3xl text-sm leading-relaxed text-ink-600">{t('home.zimbabweBody')}</p>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <Badge tone="brand">{t('community.purposeMath')}</Badge>
+            <Badge tone="brand">{t('community.purposeScience')}</Badge>
+            <Badge tone="brand">{t('community.purposeGeography')}</Badge>
           </div>
         </div>
       </section>
