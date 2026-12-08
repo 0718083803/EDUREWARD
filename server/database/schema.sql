@@ -35,7 +35,8 @@ CREATE TABLE IF NOT EXISTS campaigns (
   assessment_cooldown_seconds INTEGER NOT NULL DEFAULT 20,
   status TEXT NOT NULL DEFAULT 'ACTIVE' CHECK (status IN ('ACTIVE', 'PAUSED', 'CLOSED')),
   is_demo INTEGER NOT NULL DEFAULT 0,
-  created_at TEXT NOT NULL
+  created_at TEXT NOT NULL,
+  mission_key TEXT
 );
 
 CREATE TABLE IF NOT EXISTS lessons (
@@ -243,6 +244,7 @@ CREATE TABLE IF NOT EXISTS auth_sessions (
   learner_id TEXT REFERENCES learners(id) ON DELETE CASCADE,
   sponsor_id TEXT REFERENCES sponsors(id) ON DELETE CASCADE,
   admin_id TEXT REFERENCES admin_users(id) ON DELETE CASCADE,
+  demo_mode INTEGER NOT NULL DEFAULT 0,
   created_at TEXT NOT NULL,
   expires_at TEXT NOT NULL
 );
@@ -339,6 +341,21 @@ CREATE TABLE IF NOT EXISTS community_data_purchases (
   provider_ref TEXT,
   created_at TEXT NOT NULL,
   confirmed_at TEXT
+);
+
+-- Community Learning Missions persist the short interactive activity. Lesson
+-- completion and the scored assessment continue to live in their existing
+-- tables so reward eligibility is decided by the normal engine.
+CREATE TABLE IF NOT EXISTS mission_progress (
+  learner_id TEXT NOT NULL REFERENCES learners(id) ON DELETE CASCADE,
+  campaign_id TEXT NOT NULL REFERENCES campaigns(id) ON DELETE CASCADE,
+  activity_answers TEXT NOT NULL,
+  activity_score INTEGER NOT NULL CHECK (activity_score >= 0),
+  activity_total INTEGER NOT NULL CHECK (activity_total > 0),
+  activity_passed INTEGER NOT NULL CHECK (activity_passed IN (0, 1)),
+  activity_completed_at TEXT NOT NULL,
+  updated_at TEXT NOT NULL,
+  PRIMARY KEY (learner_id, campaign_id)
 );
 
 CREATE TABLE IF NOT EXISTS schema_migrations (

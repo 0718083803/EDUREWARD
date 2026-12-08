@@ -1,5 +1,12 @@
 import { sha256, uid } from '../utils.js';
 import { AppError } from '../utils.js';
+import {
+  isDesignatedDemoAdmin,
+  isPresentationDemoEnabled,
+  PRESENTATION_DEMO_ADMIN_ID,
+  PRESENTATION_DEMO_LEARNER_ID,
+  PRESENTATION_DEMO_SPONSOR_ID,
+} from '../config/presentationDemo.js';
 
 const SESSION_DAYS = 7;
 const COOKIE_NAME = 'edu_sid';
@@ -19,16 +26,37 @@ export function createAuthService(db) {
     return out;
   };
 
-  const createSession = ({ role, learnerId = null, sponsorId = null, adminId = null }) => {
+  const learnerView = (learner) => ({
+    id: learner.id,
+    name: learner.name,
+    phoneMasked: maskLearnerPhone(learner.phone),
+    preferredLanguage: learner.preferred_language || 'en',
+    verification: learner.verification,
+    createdAt: learner.created_at,
+  });
+
+  const sponsorView = (sponsor) => ({
+    id: sponsor.id,
+    name: sponsor.name,
+    email: sponsor.contact_email,
+    organizationType: sponsor.organization_type,
+    industry: sponsor.industry,
+    isDemo: Boolean(sponsor.is_demo),
+    isCommunityFund: Boolean(sponsor.is_community_fund),
+  });
+
+  const adminView = (admin) => ({ id: admin.id, name: admin.name, email: admin.email });
+
+  const createSession = ({ role, learnerId = null, sponsorId = null, adminId = null, demoMode = false }) => {
     const token = uid('sess').replace('sess_', '') + uid('t').replace('t_', '');
     const tokenHash = sha256(token);
     const createdAt = now();
     const expiresAt = new Date(Date.now() + SESSION_DAYS * 86400000).toISOString();
     db.prepare(
       `INSERT INTO auth_sessions
-        (id, token_hash, role, learner_id, sponsor_id, admin_id, created_at, expires_at)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
-    ).run(uid('auth'), tokenHash, role, learnerId, sponsorId, adminId, createdAt, expiresAt);
+        (id, token_hash, role, learner_id, sponsor_id, admin_id, demo_mode, created_at, expires_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    ).run(uid('auth'), tokenHash, role, learnerId, sponsorId, adminId, demoMode ? 1 : 0, createdAt, expiresAt);
     return { token, expiresAt };
   };
 
@@ -54,14 +82,8 @@ export function createAuthService(db) {
       return {
         role: 'learner',
         session,
-        learner: {
-          id: learner.id,
-          name: learner.name,
-          phoneMasked: maskLearnerPhone(learner.phone),
-          preferredLanguage: learner.preferred_language || 'en',
-          verification: learner.verification,
-          createdAt: learner.created_at,
-        },
+        demoMode: Boolean(session.demo_mode),
+        learner: learnerView(learner),
       };
     }
     if (session.role === 'sponsor') {
@@ -70,21 +92,14 @@ export function createAuthService(db) {
       return {
         role: 'sponsor',
         session,
-        sponsor: {
-          id: sponsor.id,
-          name: sponsor.name,
-          email: sponsor.contact_email,
-          organizationType: sponsor.organization_type,
-          industry: sponsor.industry,
-          isDemo: Boolean(sponsor.is_demo),
-          isCommunityFund: Boolean(sponsor.is_community_fund),
-        },
+        demoMode: Boolean(session.demo_mode),
+        sponsor: sponsorView(sponsor),
       };
     }
     if (session.role === 'admin') {
       const admin = db.prepare('SELECT id, name, email FROM admin_users WHERE id = ?').get(session.admin_id);
       if (!admin) return null;
-      return { role: 'admin', session, admin };
+      return { role: 'admin', session, demoMode: Boolean(session.demo_mode), admin: adminView(admin) };
     }
     return null;
   };
@@ -113,19 +128,13 @@ export function createAuthService(db) {
     if (sponsor.status !== 'APPROVED') {
       throw new AppError(403, 'SPONSOR_NOT_APPROVED', 'This sponsor account has not been approved.');
     }
-    const session = createSession({ role: 'sponsor', sponsorId: sponsor.id });
+    const demoMode = isPresentationDemoEnabled() && sponsor.id === PRESENTATION_DEMO_SPONSOR_ID;
+    const session = createSession({ role: 'sponsor', sponsorId: sponsor.id, demoMode });
     return {
       token: session.token,
       expiresAt: session.expiresAt,
-      sponsor: {
-        id: sponsor.id,
-        name: sponsor.name,
-        email: sponsor.contact_email,
-        organizationType: sponsor.organization_type,
-        industry: sponsor.industry,
-        isDemo: Boolean(sponsor.is_demo),
-        isCommunityFund: Boolean(sponsor.is_community_fund),
-      },
+      demoMode,
+      sponsor: sponsorView(sponsor),
     };
   };
 
@@ -136,11 +145,64 @@ export function createAuthService(db) {
     if (!admin || admin.access_code_hash !== sha256(cleanCode)) {
       throw new AppError(401, 'INVALID_ADMIN_CREDENTIALS', 'Invalid administrator email or access code.');
     }
-    const session = createSession({ role: 'admin', adminId: admin.id });
+    const demoMode = isPresentationDemoEnabled() && isDesignatedDemoAdmin(admin);
+    const session = createSession({ role: 'admin', adminId: admin.id, demoMode });
     return {
       token: session.token,
       expiresAt: session.expiresAt,
-      admin: { id: admin.id, name: admin.name, email: admin.email },
+      demoMode,
+      admin: adminView(admin),
+    };
+  };
+
+  const switchDemoRole = (req, requestedRole) => {
+    if (!isPresentationDemoEnabled()) {
+      throw new AppError(403, 'DEMO_MODE_DISABLED', 'Presentation demo mode is not enabled on this server.');
+    }
+    const current = resolve(req);
+    if (!current) throw new AppError(401, 'AUTH_REQUIRED', 'Sign in as the designated demo account first.');
+    const canSwitch =
+      current.demoMode || (current.role === 'admin' && isDesignatedDemoAdmin(current.admin));
+    if (!canSwitch) {
+      throw new AppError(403, 'DEMO_SWITCH_DENIED', 'Only the designated presentation demo account can switch roles.');
+    }
+
+    const role = String(requestedRole || '').toLowerCase();
+    let next;
+    if (role === 'learner') {
+      const learner = db.prepare('SELECT * FROM learners WHERE id = ?').get(PRESENTATION_DEMO_LEARNER_ID);
+      if (!learner) throw new AppError(409, 'DEMO_LEARNER_MISSING', 'The seeded presentation learner is missing.');
+      next = {
+        session: createSession({ role: 'learner', learnerId: learner.id, demoMode: true }),
+        payload: { role: 'learner', learner: learnerView(learner), redirect: '/' },
+      };
+    } else if (role === 'sponsor') {
+      const sponsor = db.prepare('SELECT * FROM sponsors WHERE id = ?').get(PRESENTATION_DEMO_SPONSOR_ID);
+      if (!sponsor || sponsor.status !== 'APPROVED') {
+        throw new AppError(409, 'DEMO_SPONSOR_MISSING', 'The seeded presentation sponsor is unavailable.');
+      }
+      next = {
+        session: createSession({ role: 'sponsor', sponsorId: sponsor.id, demoMode: true }),
+        payload: { role: 'sponsor', sponsor: sponsorView(sponsor), redirect: '/sponsor' },
+      };
+    } else if (role === 'admin') {
+      const admin = db.prepare('SELECT id, name, email FROM admin_users WHERE id = ?').get(PRESENTATION_DEMO_ADMIN_ID);
+      if (!admin) throw new AppError(409, 'DEMO_ADMIN_MISSING', 'The seeded presentation administrator is missing.');
+      next = {
+        session: createSession({ role: 'admin', adminId: admin.id, demoMode: true }),
+        payload: { role: 'admin', admin: adminView(admin), redirect: '/admin' },
+      };
+    } else {
+      throw new AppError(400, 'DEMO_ROLE_INVALID', 'Choose learner, sponsor or admin.');
+    }
+
+    db.prepare('DELETE FROM auth_sessions WHERE id = ?').run(current.session.id);
+    return {
+      token: next.session.token,
+      expiresAt: next.session.expiresAt,
+      demoMode: true,
+      label: 'PRESENTATION DEMO MODE',
+      ...next.payload,
     };
   };
 
@@ -171,6 +233,7 @@ export function createAuthService(db) {
     requireRole,
     loginSponsor,
     loginAdmin,
+    switchDemoRole,
     logout,
     createSession,
     cookieFor,

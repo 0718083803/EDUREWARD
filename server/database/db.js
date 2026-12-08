@@ -4,6 +4,7 @@ import { DatabaseSync } from 'node:sqlite';
 import { fileURLToPath } from 'node:url';
 import { seedDatabase, seedExpansion } from './seed.js';
 import { applyZimbabweEducationPack } from './zimbabwePack.js';
+import { seedMissions } from './missionsSeed.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const schemaSql = fs.readFileSync(path.join(here, 'schema.sql'), 'utf8');
@@ -47,8 +48,10 @@ function migrateColumns(db) {
   add('campaigns', 'curriculum_review_status', "TEXT NOT NULL DEFAULT 'PENDING_HUMAN_REVIEW'");
   add('campaigns', 'curriculum_note', 'TEXT');
   add('campaigns', 'created_by', 'TEXT');
+  add('campaigns', 'mission_key', 'TEXT');
 
   add('assessment_sessions', 'language', "TEXT NOT NULL DEFAULT 'en'");
+  add('auth_sessions', 'demo_mode', 'INTEGER NOT NULL DEFAULT 0');
 
   // Community purchase idempotency: a repeated admin request (double submit,
   // retried HTTP call) must never credit a campaign's reward budget twice.
@@ -85,6 +88,7 @@ export function createDb(filename = process.env.EDUREWARD_DB || DEFAULT_DB_PATH)
   initSchema(db);
   seedIfEmpty(db);
   seedExpansion(db);
+  seedMissions(db);
   applyZimbabweEducationPack(db);
   return db;
 }
@@ -122,6 +126,7 @@ export function resetDb(db) {
   initSchema(db);
   seedDatabase(db);
   seedExpansion(db);
+  seedMissions(db);
   applyZimbabweEducationPack(db);
   return db;
 }

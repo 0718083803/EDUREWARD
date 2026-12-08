@@ -1,5 +1,6 @@
 import { SCIENCE_QUESTIONS } from './scienceQuestions.js';
 import { GEOGRAPHY_QUESTIONS } from './geographyQuestions.js';
+import { MISSION_QUESTIONS } from './missionQuestions.js';
 import { resolveLanguage } from './curriculum.js';
 
 const shuffle = (items, rng = Math.random) => {
@@ -420,6 +421,9 @@ export function generateQuestions(count, { subjectKey = 'MATHEMATICS', language 
   }
   if (key === 'GEOGRAPHY') {
     return generateStaticQuestions(GEOGRAPHY_QUESTIONS, count, lang, rng);
+  }
+  if (MISSION_QUESTIONS[key]) {
+    return generateStaticQuestions(MISSION_QUESTIONS[key], count, lang, rng);
   }
   return generateMathQuestions(count, lang, rng);
 }

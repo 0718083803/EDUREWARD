@@ -4,6 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { AppError, nowIso, sha256 } from '../utils.js';
 import { resolveLanguage } from '../content/curriculum.js';
+import { isPresentationDemoEnabled, PRESENTATION_DEMO_LEARNER_ID } from '../config/presentationDemo.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const publicDir = path.join(here, '..', '..', 'public');
@@ -65,9 +66,13 @@ export function createPublicRoutes({ db, learners, campaigns, assessments, rewar
     } else {
       db.prepare('UPDATE learners SET preferred_language = ? WHERE id = ?').run(language, result.learner.id);
     }
-    const session = auth.createSession({ role: 'learner', learnerId: result.learner.id });
+    // The designated presentation learner signs in with the normal demo button;
+    // in presentation mode that session also carries the demo flag so the
+    // presenter can switch into sponsor/admin workflows without a second login.
+    const demoMode = isPresentationDemoEnabled() && result.learner.id === PRESENTATION_DEMO_LEARNER_ID;
+    const session = auth.createSession({ role: 'learner', learnerId: result.learner.id, demoMode });
     res.setHeader('Set-Cookie', auth.cookieFor(session.token));
-    res.json({ learner: result.learner, returning: result.returning, authenticated: true, language });
+    res.json({ learner: result.learner, returning: result.returning, authenticated: true, language, demoMode });
   });
 
   router.get('/learners/:learnerId', (req, res) => {

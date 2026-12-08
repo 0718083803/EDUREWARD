@@ -13,6 +13,7 @@
     "dev:web": "vite",
     "build": "vite build",
     "start": "node server/index.js",
+    "start:presentation": "cross-env EDUREWARD_PRESENTATION_DEMO=1 node server/index.js",
     "seed": "node server/scripts/reset.js",
     "seed:reset": "node server/scripts/reset.js --reset",
     "test": "node --test tests/",

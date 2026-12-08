@@ -24,12 +24,24 @@ export function AdminPage() {
   const [priceBundleMb, setPriceBundleMb] = useState('100');
   const [priceBundlePrice, setPriceBundlePrice] = useState('1');
   const [priceEffectiveDate, setPriceEffectiveDate] = useState(() => new Date().toISOString().slice(0, 10));
+  const [prices, setPrices] = useState<Awaited<ReturnType<typeof api.adminProviderPrices>>['prices']>([]);
+  const [audit, setAudit] = useState<Awaited<ReturnType<typeof api.adminAudit>>['audit']>([]);
+  const [lastAllocation, setLastAllocation] = useState<{ id: string; reference: string; amount_cents: number } | null>(null);
+  const [purchasePriceId, setPurchasePriceId] = useState('');
+  const [purchaseAmount, setPurchaseAmount] = useState('1');
+  const [purchasing, setPurchasing] = useState(false);
 
   const loadOverview = useCallback(async () => {
     setLoading(true);
     try {
-      const result = await api.adminOverview();
+      const [result, priceResult, auditResult] = await Promise.all([
+        api.adminOverview(),
+        api.adminProviderPrices(),
+        api.adminAudit(),
+      ]);
       setOverview(result);
+      setPrices(priceResult.prices);
+      setAudit(auditResult.audit);
       setError(null);
     } catch (err) {
       setError(err instanceof ApiError ? err.message : 'Could not load administrator overview.');
@@ -57,6 +69,7 @@ export function AdminPage() {
     try {
       await api.adminLogin(email, code);
       setAuthState('in');
+      window.dispatchEvent(new Event('edureward:auth-changed'));
       await loadOverview();
     } catch (err) {
       setError(err instanceof ApiError ? err.message : 'Admin sign-in failed.');
@@ -88,11 +101,12 @@ export function AdminPage() {
       return;
     }
     try {
-      await api.allocateCommunityFunds({
+      const result = await api.allocateCommunityFunds({
         campaignId: allocationCampaignId,
         amountCents,
         note: 'Allocated from admin prototype controls.',
       });
+      setLastAllocation(result.allocation);
       setNotice('Community funds allocated.');
       await loadOverview();
     } catch (err) {
@@ -116,6 +130,43 @@ export function AdminPage() {
       await loadOverview();
     } catch (err) {
       setError(err instanceof ApiError ? err.message : 'Could not record provider price.');
+    }
+  };
+
+  const recordPurchase = async () => {
+    setError(null);
+    setNotice(null);
+    if (!lastAllocation) {
+      setError('Allocate community funds first; the purchase is charged against an allocation.');
+      return;
+    }
+    if (!purchasePriceId) {
+      setError('Record and select a verified provider price first.');
+      return;
+    }
+    const amountCents = Math.round(Number(purchaseAmount || 0) * 100);
+    if (!Number.isInteger(amountCents) || amountCents <= 0) {
+      setError('Enter a positive purchase amount.');
+      return;
+    }
+    setPurchasing(true);
+    try {
+      const result = await api.adminDataPurchase({
+        allocationId: lastAllocation.id,
+        providerPriceId: purchasePriceId,
+        amountCents,
+        idempotencyKey: `presentation-${lastAllocation.id}-${purchasePriceId}-${amountCents}`,
+      });
+      setNotice(
+        result.duplicate
+          ? 'Duplicate simulated purchase ignored; the campaign budget was not credited twice.'
+          : `Simulated data purchase recorded: ${result.purchase.data_mb} MB for $${(result.purchase.amount_cents / 100).toFixed(2)}. No real data was bought.`,
+      );
+      await loadOverview();
+    } catch (err) {
+      setError(err instanceof ApiError ? err.message : 'Could not record the simulated data purchase.');
+    } finally {
+      setPurchasing(false);
     }
   };
 
@@ -261,6 +312,88 @@ export function AdminPage() {
           </div>
         </Card>
       )}
+
+      {overview && (
+        <Card className="mt-6 p-5">
+          <h2 className="text-lg font-bold text-ink-950">Simulated data purchase</h2>
+          <p className="mt-1 text-xs text-ink-500">
+            Converts allocated community funds into campaign data budget using a recorded verified provider price. No real data or money moves.
+          </p>
+          {lastAllocation ? (
+            <p className="mt-2 text-xs font-semibold text-ink-700">
+              Allocation {lastAllocation.reference} · ${(lastAllocation.amount_cents / 100).toFixed(2)}
+            </p>
+          ) : (
+            <Alert tone="info" className="mt-3">
+              Allocate community funds above first. The allocation becomes the purchase budget for this demonstration.
+            </Alert>
+          )}
+          <div className="mt-3 grid gap-3 sm:grid-cols-2">
+            <div>
+              <label className="label" htmlFor="admin-purchase-price">Verified provider price</label>
+              <select
+                id="admin-purchase-price"
+                className="input"
+                value={purchasePriceId}
+                onChange={(event) => setPurchasePriceId(event.target.value)}
+              >
+                <option value="">Select a recorded price</option>
+                {prices.filter((price) => price.verified).map((price) => (
+                  <option key={price.id} value={price.id}>
+                    {price.provider_name} · {price.bundle_mb} MB for ${(price.bundle_price_cents / 100).toFixed(2)}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <label className="label" htmlFor="admin-purchase-amount">Purchase amount (USD)</label>
+              <input
+                id="admin-purchase-amount"
+                className="input"
+                inputMode="decimal"
+                value={purchaseAmount}
+                onChange={(event) => setPurchaseAmount(event.target.value)}
+              />
+            </div>
+          </div>
+          <Button size="sm" className="mt-3" onClick={recordPurchase} loading={purchasing} disabled={!lastAllocation || !purchasePriceId}>
+            Record simulated purchase
+          </Button>
+        </Card>
+      )}
+
+      {overview && (
+        <Card className="mt-6 p-5">
+          <h2 className="text-lg font-bold text-ink-950">Campaign oversight</h2>
+          <div className="mt-3 space-y-2">
+            {overview.campaigns.map((campaign) => (
+              <div key={campaign.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-ink-100 bg-white px-3.5 py-2.5">
+                <div>
+                  <p className="text-sm font-semibold text-ink-900">{campaign.title}</p>
+                  <p className="text-[11px] text-ink-500">{campaign.subject_key} · {campaign.funding_source} · {campaign.sponsor_id}</p>
+                </div>
+                <Badge tone={campaign.status === 'ACTIVE' ? 'emerald' : 'slate'}>{campaign.status}</Badge>
+              </div>
+            ))}
+          </div>
+        </Card>
+      )}
+
+      <Card className="mt-6 p-5">
+        <h2 className="text-lg font-bold text-ink-950">Recent admin audit</h2>
+        {audit.length === 0 ? (
+          <p className="mt-2 text-xs text-ink-500">No admin actions recorded yet.</p>
+        ) : (
+          <div className="mt-3 space-y-1.5">
+            {audit.slice(0, 8).map((entry) => (
+              <div key={entry.id} className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-ink-50 px-3 py-2 text-xs">
+                <span className="font-semibold text-ink-800">{entry.action}</span>
+                <span className="text-ink-500">{entry.target_type} · {new Date(entry.created_at).toLocaleString()}</span>
+              </div>
+            ))}
+          </div>
+        )}
+      </Card>
     </div>
   );
 }

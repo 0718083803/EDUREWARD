@@ -29,11 +29,11 @@ The narrative moves problem → product → proof → business → close. Slide 
 
 Checked by reading the implementation and by execution on 8 December 2026:
 
-- **Backend suite:** `npm test` → 45/45 passing, 0 failed.
+- **Backend suite:** `npm test` → 60/60 passing, 0 failed (including community-fund accounting integrity tests).
 - **End-to-end browser run:** `tests/browser-smoke.mjs` passed against an isolated instance (separate port and database): multi-subject campaign list, Shona switch, fresh learner sign-in, lesson, pre-assessment, post-assessment at 100%, "You passed — reward unlocked", duplicate claim rejected, sponsor login, reconciliation demo, seeded demo learner.
-- **Reward engine:** atomic budget reservation (`BEGIN IMMEDIATE`), idempotency keys, daily limit, capacity checks, `RECONCILIATION` on timeout, retry with the same key, manual review, expiry sweep, append-only ledger with DB triggers.
+- **Reward engine:** atomic budget reservation (`BEGIN IMMEDIATE`), idempotency keys, daily limit, capacity checks, `RECONCILIATION` on timeout, retry with the same key, manual review, expiry sweep, boot-time recovery of interrupted deliveries, append-only ledger with DB triggers.
 - **Access control:** sponsor/admin cookie authentication (`edu_sid`), same-origin CSRF checks, rate limiting, sponsor must be approved.
-- **Product surface:** three ZIMSEC Form 3 subjects (Mathematics, Combined Science, Geography), offline lesson reading, Shona/Ndebele drafts flagged for teacher review, sponsor application flow, community fund with simulated contributions.
+- **Product surface:** three Form 3 subjects (Mathematics, Combined Science, Geography - ZIMSEC alignment proposed, pending verification), offline lesson reading, Shona/Ndebele drafts flagged for teacher review, sponsor application flow, community fund with simulated contributions.
 
 The deck's specific claim wording is limited to these facts. The dashboard screenshot is labelled "Seeded demonstration data" and "Simulated provider" in the UI itself.
 

@@ -125,7 +125,11 @@ export const api = {
       {},
     ),
   sweepExpired: () => post<{ expired: number; message: string }>('/demo/sweep-expired', {}),
-  resetDemo: () => post<{ reset: boolean; message: string }>('/demo/reset', {}),
+  resetDemo: () =>
+    post<{ reset: boolean; demoMode?: boolean; role?: 'learner' | 'sponsor' | 'admin'; learner?: Learner; message: string }>(
+      '/demo/reset',
+      {},
+    ),
 
   communitySummary: () => request<{ summary: CommunitySummary }>('/community/summary'),
   createCommunityContribution: (payload: {
@@ -166,11 +170,29 @@ export const api = {
     message?: string;
   }) => post<{ application: SponsorApplication; note: string }>('/sponsor-applications', payload),
 
-  me: () => request<{ authenticated: boolean; role: string | null; learner?: Learner; sponsor?: SponsorAccount; admin?: AdminAccount }>('/auth/me'),
+  me: () =>
+    request<{
+      authenticated: boolean;
+      role: string | null;
+      demoMode?: boolean;
+      learner?: Learner;
+      sponsor?: SponsorAccount;
+      admin?: AdminAccount;
+    }>('/auth/me'),
   sponsorLogin: (email: string, accessCode: string) =>
-    post<{ authenticated: true; role: 'sponsor'; sponsor: SponsorAccount }>('/auth/sponsor/login', { email, accessCode }),
+    post<{ authenticated: true; role: 'sponsor'; demoMode?: boolean; sponsor: SponsorAccount }>('/auth/sponsor/login', { email, accessCode }),
   adminLogin: (email: string, accessCode: string) =>
-    post<{ authenticated: true; role: 'admin'; admin: AdminAccount }>('/auth/admin/login', { email, accessCode }),
+    post<{ authenticated: true; role: 'admin'; demoMode?: boolean; admin: AdminAccount }>('/auth/admin/login', { email, accessCode }),
+  switchDemoRole: (role: 'learner' | 'sponsor' | 'admin') =>
+    post<{
+      demoMode: true;
+      label: string;
+      role: 'learner' | 'sponsor' | 'admin';
+      redirect: string;
+      learner?: Learner;
+      sponsor?: SponsorAccount;
+      admin?: AdminAccount;
+    }>('/auth/demo/switch', { role }),
   logout: () => post<{ authenticated: false }>('/auth/logout', {}),
 
   createSponsorCampaign: (payload: {
@@ -216,11 +238,23 @@ export const api = {
     ),
   adminCommunitySummary: () => request<{ summary: CommunitySummary }>('/admin/community/summary'),
   allocateCommunityFunds: (payload: { campaignId: string; amountCents: number; note?: string }) =>
-    post<{ allocation: { id: string; campaign_id: string; amount_cents: number; status: string } }>(
+    post<{ allocation: { id: string; reference: string; campaign_id: string; amount_cents: number; status: string } }>(
       '/admin/community/allocations',
       payload,
     ),
-  adminAudit: () => request<{ audit: { id: string; actor_id: string; action: string; target_type: string; target_id: string; details: string | null; created_at: string }[] }>('/admin/audit'),
+  adminProviderPrices: () =>
+    request<{
+      prices: { id: string; provider_name: string; bundle_mb: number; bundle_price_cents: number; currency: string; source: string; verified: number }[];
+    }>('/admin/provider-prices'),
+  adminDataPurchase: (payload: { allocationId: string; providerPriceId: string; amountCents: number; idempotencyKey: string }) =>
+    post<{ purchase: { id: string; reference: string; data_mb: number; amount_cents: number }; duplicate: boolean; note?: string }>(
+      '/admin/community/data-purchases',
+      payload,
+    ),
+  adminAudit: () =>
+    request<{
+      audit: { id: string; actor_id: string; action: string; target_type: string; target_id: string; details: string | null; created_at: string }[];
+    }>('/admin/audit'),
 };
 
 export const SPONSOR_ID = 'spn_zimconnect_demo';

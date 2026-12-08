@@ -121,7 +121,7 @@ All checks below were executed on 8 December 2026 against this working tree.
 
 | Check | Result |
 |---|---|
-| Existing + new unit/integration suite (`npm test`) | **55/55 pass** (45 pre-existing + 8 content-integrity + 2 migration tests) |
+| Existing + new unit/integration suite (`npm test`) | **60/60 pass** (50 pre-existing engine/expansion/offline tests + 8 content-integrity + 2 migration tests) |
 | Frontend production build (`npm run build`) | **Pass**; only the pre-existing >500 kB chunk-size warning |
 | Browser journey, isolated server + temp DB (`audit/zimbabwe-pack/verify.mjs`) | **14/14 checks pass** |
 | All three subject lessons | Zimbabwe section found; lesson image loaded (`naturalWidth > 0`); no horizontal overflow at 1440 px |
@@ -149,4 +149,4 @@ Browser checks cover content/layout/language. Server-side scoring, eligibility, 
 
 ## 8. Phase 2 safety statement
 
-The reward engine, scoring, eligibility rules, transaction/reconciliation flow, auth, sponsor scope and community-fund accounting were not modified. Existing records are preserved, the content migration is additive and idempotent, and all 55 tests plus the 14 browser checks pass. The application is safe to proceed to Phase 2, provided the draft-translation labels and “teacher review pending” wording remain until human review actually happens.
+The reward engine, scoring, eligibility rules, transaction/reconciliation flow, auth, sponsor scope and community-fund accounting were not modified. Existing records are preserved, the content migration is additive and idempotent, and all 60 tests plus the 14 browser checks pass. The application is safe to proceed to Phase 2, provided the draft-translation labels and “teacher review pending” wording remain until human review actually happens.

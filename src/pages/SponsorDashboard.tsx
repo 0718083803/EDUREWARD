@@ -69,6 +69,7 @@ const STATUS_COLORS: Record<string, string> = {
 
 export function SponsorDashboard() {
   const [authState, setAuthState] = useState<'unknown' | 'in' | 'out'>('unknown');
+  const [demoMode, setDemoMode] = useState(false);
   const [campaignId, setCampaignId] = useState<string>('');
   const { data, loading, error, refresh } = usePolling(
     () => api.sponsorDashboard(SPONSOR_ID, campaignId || undefined),
@@ -79,7 +80,10 @@ export function SponsorDashboard() {
   useEffect(() => {
     api
       .me()
-      .then((result) => setAuthState(result.role === 'sponsor' ? 'in' : 'out'))
+      .then((result) => {
+        setAuthState(result.role === 'sponsor' ? 'in' : 'out');
+        setDemoMode(Boolean(result.demoMode));
+      })
       .catch(() => setAuthState('out'));
   }, []);
 
@@ -263,9 +267,11 @@ export function SponsorDashboard() {
               Export report
             </a>
           )}
-          <Button size="sm" variant="secondary" onClick={resetDemo} loading={busyAction === 'reset'}>
-            <RotateCcw size={13} /> Reset demo
-          </Button>
+          {demoMode && (
+            <Button size="sm" variant="secondary" onClick={resetDemo} loading={busyAction === 'reset'}>
+              <RotateCcw size={13} /> Reset demo
+            </Button>
+          )}
         </div>
       </div>
 

@@ -46,7 +46,7 @@ This script matches the speaker notes embedded in the deck word for word. Bracke
 
 ## Slide 3 — The solution (0:55–1:22)
 
-> Here is the chain. A sponsor funds a campaign with a fixed budget. The learner studies a ZIMSEC-aligned lesson, then takes an assessment. The server — not the browser — scores it. Only a verified pass reserves budget. Then the reward is processed, and the sponsor sees the outcome. Seven steps, all persisted. The bottom line is the business: sponsors pay for outcomes, not downloads.
+> Here is the chain. A sponsor funds a campaign with a fixed budget. The learner studies a Form 3 curriculum lesson — written for the Zimbabwean syllabus context, with formal ZIMSEC alignment still to be verified — then takes an assessment. The server — not the browser — scores it. Only a verified pass reserves budget. Then the reward is processed, and the sponsor sees the outcome. Seven steps, all persisted. The bottom line is the business: sponsors pay for outcomes, not downloads.
 
 *Trace the pipeline left to right with an open hand. Land on the teal node when you say "server — not the browser."*
 
@@ -86,7 +86,7 @@ This script matches the speaker notes embedded in the deck word for word. Bracke
 
 ## Slide 8 — Zimbabwe and roadmap (3:47–4:15)
 
-> Zimbabwe is the starting point, not a footnote. The prototype already ships three ZIMSEC Form 3 subjects — maths, combined science and geography. Shona and Ndebele copy exist but are labelled drafts pending teacher review. Lessons save for offline reading. Sponsors can apply, and there is a community fund with simulated contributions. Real network delivery, OTP identity checks, offline assessment submission and monetary pricing are roadmap, not claims.
+> Zimbabwe is the starting point, not a footnote. The prototype already covers three Form 3 subjects — maths, combined science and geography — written for the Zimbabwean curriculum context; formal ZIMSEC alignment is proposed and still needs syllabus verification. Shona and Ndebele copy exist but are labelled drafts pending teacher review. Lessons save for offline reading. Sponsors can apply, and there is a community fund with simulated contributions. Real network delivery, OTP identity checks, offline assessment submission and monetary pricing are roadmap, not claims.
 
 *Left column is real, right column is future. Gesture to separate them. Do not blur "working today" and "roadmap."*
 
@@ -142,11 +142,12 @@ Budget is reserved inside one immediate database transaction, every claim has an
 We have not set a price. The $1 ≈ 100 MB figure is a planning illustration, not an operator rate or a confirmed margin. Revenue from campaign management and reporting is proposed, not earned.
 
 **"What is actually built?"**
-Three ZIMSEC Form 3 subjects, the learner journey, server-side assessment, reward issuance and reconciliation, sponsor and admin dashboards with authentication, an application flow, a community fund with simulated contributions, offline lesson reading, and Shona/Ndebele drafts awaiting teacher review.
+Three Form 3 subjects (maths, combined science and geography — written for the Zimbabwean curriculum context, ZIMSEC alignment proposed and pending verification), the learner journey, server-side assessment, reward issuance and reconciliation, sponsor and admin dashboards with authentication, an application flow, a community fund with simulated contributions, offline lesson reading, and Shona/Ndebele drafts awaiting teacher review.
 
 ## Claims checklist — never exceed these
 
-- **Verified:** 45/45 backend tests pass; browser E2E passed on 8 December 2026; server-side scoring; atomic budget reservation; idempotency; reconciliation; append-only ledger; sponsor/admin authentication; three subjects; offline lesson reading; Shona/Ndebele drafts; sponsor application; community fund (simulated).
+- **Verified:** 60/60 backend tests pass (including community-fund accounting: credit-once purchases, idempotent duplicates, serialised affordability, allocation-aware reversals); end-to-end journey checks passed on 8 December 2026 (learner, sponsor, community fund, issuance + reconciliation); server-side scoring; atomic budget reservation; idempotency; reconciliation with startup recovery; append-only ledger; sponsor/admin authentication; three subjects; offline lesson reading; Shona/Ndebele drafts; sponsor application; community fund (simulated).
+- **Proposed, not verified:** ZIMSEC syllabus alignment (content is curriculum-oriented; official syllabus mapping is pending).
 - **Simulated:** connectivity provider, payment provider, community contributions, seeded demonstration data.
 - **Roadmap:** real MNO delivery, OTP/school identity assurance, offline assessment submission, monetary pricing, more subjects, school dashboards and consent management.
 - **Never claim:** live telco partnership, real users, revenue, operator margins, signed sponsors, or production deployment.

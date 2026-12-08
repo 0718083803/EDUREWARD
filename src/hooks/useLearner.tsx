@@ -32,6 +32,8 @@ export function LearnerProvider({ children }: { children: ReactNode }) {
     setLearner(next);
     if (next) localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
     else localStorage.removeItem(STORAGE_KEY);
+    // Let session-aware chrome (e.g. the presentation demo bar) re-read /auth/me.
+    window.dispatchEvent(new Event('edureward:auth-changed'));
   }, []);
 
   // A demo reset wipes seed data; drop a stale local session instead of failing later.

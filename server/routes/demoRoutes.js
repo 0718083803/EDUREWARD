@@ -1,6 +1,11 @@
 import express from 'express';
 import { AppError, nowIso, uid } from '../utils.js';
 import { resetDb } from '../database/db.js';
+import {
+  PRESENTATION_DEMO_ADMIN_ID,
+  PRESENTATION_DEMO_LEARNER_ID,
+  PRESENTATION_DEMO_SPONSOR_ID,
+} from '../config/presentationDemo.js';
 
 const randomPhone = () => `+26377${String(Math.floor(Math.random() * 10_000_000)).padStart(7, '0')}`;
 
@@ -9,10 +14,41 @@ export function createDemoRoutes({ db, rewards, learners, campaigns, auth }) {
   const requireDemoRole = (req) => auth.requireRole(req, ['sponsor', 'admin']);
 
   router.post('/reset', (req, res) => {
-    requireDemoRole(req);
+    const session = auth.requireRole(req, ['learner', 'sponsor', 'admin']);
+    if (!session.demoMode) {
+      throw new AppError(403, 'DEMO_MODE_REQUIRED', 'Only an active presentation demo session can reset demo data.');
+    }
+    const previous = {
+      role: session.role,
+      learnerId: session.learner?.id,
+      sponsorId: session.sponsor?.id,
+      adminId: session.admin?.id,
+    };
     resetDb(db);
+
+    // resetDb drops auth_sessions. Reissue the same demo role so the presenter
+    // stays signed in, and every action still runs against a real session.
+    const learnerId =
+      previous.role === 'learner'
+        ? (db.prepare('SELECT id FROM learners WHERE id = ?').get(previous.learnerId || PRESENTATION_DEMO_LEARNER_ID) ||
+            db.prepare('SELECT id FROM learners WHERE id = ?').get(PRESENTATION_DEMO_LEARNER_ID))?.id || null
+        : null;
+    if (previous.role === 'learner' && !learnerId) {
+      throw new AppError(409, 'DEMO_LEARNER_MISSING', 'The seeded presentation learner is missing after reset.');
+    }
+    const sessionArgs =
+      previous.role === 'learner'
+        ? { role: 'learner', learnerId }
+        : previous.role === 'sponsor'
+          ? { role: 'sponsor', sponsorId: previous.sponsorId || PRESENTATION_DEMO_SPONSOR_ID }
+          : { role: 'admin', adminId: previous.adminId || PRESENTATION_DEMO_ADMIN_ID };
+    const next = auth.createSession({ ...sessionArgs, demoMode: true });
+    res.setHeader('Set-Cookie', auth.cookieFor(next.token));
     res.json({
       reset: true,
+      demoMode: true,
+      role: previous.role,
+      learner: previous.role === 'learner' && learnerId ? learners.getById(learnerId) : undefined,
       message: 'Demonstration data restored. All simulated learners, transactions and ledger events were reseeded.',
       campaigns: campaigns.list(),
     });

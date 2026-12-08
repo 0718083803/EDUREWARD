@@ -226,7 +226,7 @@ Run the backend/invariant suite:
 npm test
 ```
 
-**Result (verified on 8 December 2026): 55/55 tests passing.** The suite covers:
+**Result (verified on 8 December 2026): 60/60 tests passing.** The suite covers:
 
 1. Successful reward issuance and exactly-once ledger events.
 2. Failing the post-assessment → no reward.
