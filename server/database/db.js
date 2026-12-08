@@ -50,6 +50,14 @@ function migrateColumns(db) {
 
   add('assessment_sessions', 'language', "TEXT NOT NULL DEFAULT 'en'");
 
+  // Community purchase idempotency: a repeated admin request (double submit,
+  // retried HTTP call) must never credit a campaign's reward budget twice.
+  add('community_data_purchases', 'idempotency_key', 'TEXT');
+  db.exec(
+    'CREATE UNIQUE INDEX IF NOT EXISTS idx_community_purchases_idempotency ' +
+      'ON community_data_purchases(idempotency_key) WHERE idempotency_key IS NOT NULL;',
+  );
+
   db.prepare(
     "INSERT OR IGNORE INTO schema_migrations (id, applied_at) VALUES ('expanded_v1', ?)",
   ).run(new Date().toISOString());

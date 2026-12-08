@@ -480,7 +480,15 @@ export function createCommunityService({ db, paymentProvider }) {
   const listProviderPrices = () =>
     db.prepare('SELECT * FROM provider_prices ORDER BY created_at DESC').all();
 
-  const recordDataPurchase = ({ allocationId, providerPriceId, amountCents, adminId }) => {
+  const recordDataPurchase = ({ allocationId, providerPriceId, amountCents, adminId, idempotencyKey = null }) => {
+    // Idempotent replay: the same request key must credit the campaign once only.
+    const key = String(idempotencyKey || '').trim().slice(0, 120) || null;
+    if (key) {
+      const existing = db
+        .prepare('SELECT * FROM community_data_purchases WHERE idempotency_key = ?')
+        .get(key);
+      if (existing) return { purchase: existing, duplicate: true };
+    }
     const allocation = db.prepare('SELECT * FROM community_allocations WHERE id = ?').get(allocationId);
     if (!allocation) throw new AppError(404, 'ALLOCATION_NOT_FOUND', 'Allocation not found.');
     if (allocation.status === 'RELEASED') throw new AppError(409, 'ALLOCATION_RELEASED', 'Allocation is released.');
@@ -493,16 +501,6 @@ export function createCommunityService({ db, paymentProvider }) {
     if (!Number.isInteger(amount) || amount <= 0) {
       throw new AppError(400, 'INVALID_AMOUNT', 'Purchase amount must be positive.');
     }
-    const spent = Number(
-      db
-        .prepare(
-          "SELECT COALESCE(SUM(amount_cents), 0) AS c FROM community_data_purchases WHERE allocation_id = ? AND status = 'CONFIRMED'",
-        )
-        .get(allocationId).c,
-    );
-    if (spent + amount > allocation.amount_cents) {
-      throw new AppError(409, 'ALLOCATION_EXCEEDED', 'Data purchase exceeds the unspent allocation.');
-    }
     const dataMb = Math.floor((amount / price.bundle_price_cents) * price.bundle_mb);
     if (dataMb <= 0) {
       throw new AppError(400, 'PURCHASE_TOO_SMALL', 'Purchase amount is below the recorded bundle price.');
@@ -510,11 +508,24 @@ export function createCommunityService({ db, paymentProvider }) {
     const id = uid('purchase');
     const reference = `DATA-${Date.now().toString(36).toUpperCase()}-${id.slice(-5).toUpperCase()}`;
     const row = withImmediateTransaction(db, () => {
+      // The affordability check re-reads spent funds INSIDE the serialized
+      // transaction: two concurrent admin purchases must not over-spend the
+      // allocation by each validating against a stale total.
+      const spent = Number(
+        db
+          .prepare(
+            "SELECT COALESCE(SUM(amount_cents), 0) AS c FROM community_data_purchases WHERE allocation_id = ? AND status = 'CONFIRMED'",
+          )
+          .get(allocationId).c,
+      );
+      if (spent + amount > allocation.amount_cents) {
+        throw new AppError(409, 'ALLOCATION_EXCEEDED', 'Data purchase exceeds the unspent allocation.');
+      }
       db.prepare(
         `INSERT INTO community_data_purchases
           (id, reference, allocation_id, campaign_id, provider_price_id, amount_cents, data_mb,
-           status, simulated, provider_ref, created_at, confirmed_at)
-         VALUES (?, ?, ?, ?, ?, ?, ?, 'CONFIRMED', 1, ?, ?, ?)`,
+           status, simulated, provider_ref, idempotency_key, created_at, confirmed_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, 'CONFIRMED', 1, ?, ?, ?, ?)`,
       ).run(
         id,
         reference,
@@ -524,6 +535,7 @@ export function createCommunityService({ db, paymentProvider }) {
         amount,
         dataMb,
         `sim_data_${id.slice(-8)}`,
+        key,
         nowIso(),
         nowIso(),
       );
@@ -548,7 +560,7 @@ export function createCommunityService({ db, paymentProvider }) {
       }
       return db.prepare('SELECT * FROM community_data_purchases WHERE id = ?').get(id);
     });
-    return { purchase: row };
+    return { purchase: row, duplicate: false };
   };
 
   const ledger = (limit = 200) =>

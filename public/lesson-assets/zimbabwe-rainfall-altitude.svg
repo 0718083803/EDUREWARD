@@ -21,21 +21,21 @@
   <!-- moist air arrow from east -->
   <path d="M835 190 C800 205, 770 198, 742 176" fill="none" stroke="#1d6f92" stroke-width="4" stroke-linecap="round"/>
   <path d="M742 176 l16 -4 l-8 14 z" fill="#1d6f92"/>
-  <text x="746" y="218" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#1d6f92">moist air from the east</text>
+  <text x="746" y="218" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#1d6f92">moist air from the east</text>
 
   <!-- zone brackets -->
   <line x1="30" y1="344" x2="230" y2="344" stroke="#58708d" stroke-width="2"/>
   <line x1="260" y1="344" x2="600" y2="344" stroke="#58708d" stroke-width="2"/>
   <line x1="640" y1="344" x2="810" y2="344" stroke="#58708d" stroke-width="2"/>
-  <text x="130" y="366" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#445974">Lowveld (approx. 400–600 m)</text>
-  <text x="430" y="366" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#445974">Central Highveld (approx. 1,200–1,500 m)</text>
-  <text x="725" y="366" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#445974">Eastern Highlands (above 1,800 m)</text>
+  <text x="130" y="368" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#445974">Lowveld (approx. 400–600 m)</text>
+  <text x="430" y="368" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#445974">Central Highveld (approx. 1,200–1,500 m)</text>
+  <text x="725" y="368" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#445974">Eastern Highlands (above 1,800 m)</text>
 
   <!-- place labels -->
   <circle cx="350" cy="232" r="5" fill="#b4462f"/>
-  <text x="350" y="222" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#7a2c1e">Harare</text>
+  <text x="350" y="222" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#7a2c1e">Harare</text>
   <circle cx="180" cy="314" r="5" fill="#b4462f"/>
-  <text x="180" y="304" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#7a2c1e">Chiredzi area</text>
+  <text x="180" y="304" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#7a2c1e">Chiredzi area</text>
 
-  <text x="420" y="28" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#0f1a28">ALTITUDE AND RELIEF RAINFALL — SCHEMATIC, NOT TO SCALE</text>
+  <text x="420" y="28" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#0f1a28">ALTITUDE AND RELIEF RAINFALL — SCHEMATIC, NOT TO SCALE</text>
 </svg>

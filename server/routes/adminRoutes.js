@@ -118,20 +118,23 @@ export function createAdminRoutes({ db, auth, sponsorApplications, community }) 
   });
 
   router.post('/admin/community/data-purchases', auth.assertSameOrigin, (req, res) => {
-    const { purchase } = community.recordDataPurchase({
+    const { purchase, duplicate } = community.recordDataPurchase({
       allocationId: req.body?.allocationId,
       providerPriceId: req.body?.providerPriceId,
       amountCents: req.body?.amountCents,
       adminId: req.auth.admin.id,
+      idempotencyKey: req.body?.idempotencyKey,
     });
-    sponsorApplications.audit({
-      adminId: req.auth.admin.id,
-      action: 'COMMUNITY_DATA_PURCHASE_RECORDED',
-      targetType: 'community_data_purchase',
-      targetId: purchase.id,
-      details: JSON.stringify({ dataMb: purchase.data_mb, amountCents: purchase.amount_cents }),
-    });
-    res.status(201).json({ purchase });
+    if (!duplicate) {
+      sponsorApplications.audit({
+        adminId: req.auth.admin.id,
+        action: 'COMMUNITY_DATA_PURCHASE_RECORDED',
+        targetType: 'community_data_purchase',
+        targetId: purchase.id,
+        details: JSON.stringify({ dataMb: purchase.data_mb, amountCents: purchase.amount_cents }),
+      });
+    }
+    res.status(duplicate ? 200 : 201).json({ purchase, duplicate, note: duplicate ? 'Duplicate request ignored: the campaign budget was not credited twice.' : undefined });
   });
 
   router.get('/admin/audit', (req, res) => {

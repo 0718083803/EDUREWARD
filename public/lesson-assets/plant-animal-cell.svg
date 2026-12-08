@@ -23,10 +23,10 @@
   <ellipse cx="128" cy="282" rx="27" ry="14" transform="rotate(-15 128 282)" fill="#79c46b" stroke="#3f8a37" stroke-width="2"/>
   <text x="292" y="292" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#2f6b2a">chloroplasts</text>
   <!-- plant labels -->
-  <line x1="55" y1="70" x2="28" y2="54" stroke="#58708d" stroke-width="2"/>
-  <text x="26" y="46" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#445974">cell wall</text>
-  <line x1="72" y1="323" x2="44" y2="356" stroke="#58708d" stroke-width="2"/>
-  <text x="42" y="372" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#445974">cell membrane</text>
+  <line x1="55" y1="70" x2="58" y2="62" stroke="#58708d" stroke-width="2"/>
+  <text x="60" y="58" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#445974">cell wall</text>
+  <line x1="72" y1="323" x2="58" y2="356" stroke="#58708d" stroke-width="2"/>
+  <text x="60" y="372" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#445974">cell membrane</text>
 
   <!-- animal cell membrane -->
   <path d="M540 82 C610 68, 688 104, 704 172 C720 244, 674 318, 602 330 C530 342, 470 300, 458 228 C446 156, 476 96, 540 82 Z"

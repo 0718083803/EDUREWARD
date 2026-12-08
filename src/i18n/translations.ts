@@ -212,11 +212,11 @@ const en: Dictionary = {
 
 const sn: Dictionary = {
   'nav.campaigns': 'Mchirongwa',
-  'nav.myRewards': 'Mibairo yangu',
-  'nav.downloads': 'Kurodha pasi',
-  'nav.sponsor': 'Dasibhoro yematsigiri',
-  'nav.becomeSponsor': 'Iva Muktsigiri',
-  'nav.communityFund': 'Mari yeNharaunda',
+  'nav.myRewards': 'Mibairo',
+  'nav.downloads': 'Dhaunirodhi',
+  'nav.sponsor': 'Dasibhoro',
+  'nav.becomeSponsor': 'Iva Mutsigiri',
+  'nav.communityFund': 'Nharaunda',
   'nav.admin': 'Muvheneki',
   'nav.language': 'Mutauro',
   'nav.signIn': 'Kupinda semudzidzi',
@@ -406,11 +406,11 @@ const sn: Dictionary = {
 
 const nd: Dictionary = {
   'nav.campaigns': 'Izinhlelo',
-  'nav.myRewards': 'Izimpendulo zami',
+  'nav.myRewards': 'Imivuzo yami',
   'nav.downloads': 'Okulandiwe',
-  'nav.sponsor': 'Idashebho yesponser',
+  'nav.sponsor': 'Idashebho',
   'nav.becomeSponsor': 'Yiba Isponser',
-  'nav.communityFund': 'Imali Yomphakathi',
+  'nav.communityFund': 'Umphakathi',
   'nav.admin': 'Umphathi',
   'nav.language': 'Ulimi',
   'nav.signIn': 'Ngena njengesifundi',
