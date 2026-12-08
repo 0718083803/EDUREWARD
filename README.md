@@ -2,7 +2,7 @@
 
 **Learn. Prove. Unlock.**
 
-EduReward connects educational sponsors with learners by converting **verified learning outcomes** into **sponsored connectivity rewards**. Sponsors fund campaigns; learners complete a real ZIMSEC-aligned lesson and pass a server-scored post-assessment; the reward engine reserves budget, issues a data reward through a provider abstraction, and records every financial movement in an append-only ledger.
+EduReward connects educational sponsors with learners by converting **verified learning outcomes** into **sponsored connectivity rewards**. Sponsors fund campaigns; learners complete a lesson and pass a server-scored post-assessment; the reward engine reserves budget, issues a data reward through a provider abstraction, and records every financial movement in an append-only ledger. The three seeded campaigns cover Mathematics, Combined Science and Geography with Zimbabwean contexts; curriculum alignment is topic-level and labelled as a proposed supplementary activity pending teacher review, with no ZIMSEC syllabus code claimed.
 
 > **Prototype disclosure:** This is a hackathon prototype by **Byte Squad**. The connectivity provider is a local **simulation** — there is no real telco, MNO or bundle API connected. All seeded learners and most transaction history are fictional demonstration data and are labelled as such in the UI. No real money or data is transferred.
 
@@ -150,9 +150,10 @@ A timeout **never** releases budget. A reservation is released only on confirmed
 
 ### Learner portal
 - Responsive, mobile-first campaign browser.
-- Genuine ZIMSEC Form 3 Mathematics lesson on **linear equations**: objectives, explanations, worked examples, exam tips, word problem.
+- Three seeded lessons with Zimbabwean contexts: Mathematics (**linear equations** — maize harvests, market prices, transport), Combined Science (**cells and energy** — maize leaves, water safety, solar power) and Geography (**weather and climate** — rainfall, relief rainfall, rivers and drought). All lessons include objectives, explanations, worked examples and original SVG illustrations.
+- Curriculum notes describe these as proposed supplementary activities with topic-level mapping only; no ZIMSEC syllabus code or official alignment is claimed and teacher review is marked pending.
 - Pre-assessment (6 parameterised questions) used only to measure starting point.
-- Post-assessment (10 parameterised questions), generated server-side from a 12-template bank with shuffled options.
+- Post-assessment (10 parameterised questions), generated server-side from a 16-template Mathematics bank with shuffled options; science and geography use fixed 18- and 19-question pools.
 - Server-side scoring and pass decision (60% threshold); answers never sent with the questions.
 - One reward per learner/phone per campaign enforced by DB uniqueness.
 - Automatic reward claim on a passing post-assessment; manual/duplicate claim path too.
@@ -208,7 +209,7 @@ A timeout **never** releases budget. A reservation is released only on confirmed
 
 Seeded demonstration data:
 - Sponsor: *Zimbabwe Connectivity Foundation (demo)* — fictional.
-- Campaign: Form 3 Mathematics Learning Programme, ZIMSEC, linear equations, 50 MB reward, capacity 200, 10,000 MB allocation, pass mark 60%.
+- Campaigns: Mathematics (linear equations), Combined Science (cells) and Geography (weather and climate), each with a 50 MB reward, capacity 200, pass mark 60% and a demo sponsor allocation. Curriculum status is proposed supplementary activity pending teacher review; no syllabus code is claimed.
 - 9 fictional learners with mixed outcomes (issued, reconciliation, manual review, terminal failure, eligible-but-unclaimed, in-progress).
 - Real generated assessment attempts and a consistent seeded ledger (17 events).
 - Seeded eligible learner: **Nyasha Mupfumi**, `+263770000007`, or use the quick demo button.
@@ -225,7 +226,7 @@ Run the backend/invariant suite:
 npm test
 ```
 
-**Result (verified on 8 December 2026): 30/30 tests passing.** The suite covers:
+**Result (verified on 8 December 2026): 55/55 tests passing.** The suite covers:
 
 1. Successful reward issuance and exactly-once ledger events.
 2. Failing the post-assessment → no reward.
@@ -244,6 +245,9 @@ npm test
 15. Database-level append-only ledger protection.
 16. Additional assessment eligibility variants and manual-review release.
 17. Local/international phone normalisation preventing duplicate identities.
+18. English/Shona/Ndebele coverage and Zimbabwean context in all three question pools.
+19. Generated Mathematics question self-consistency and answer explanations.
+20. Versioned `zimbabwe_education_pack_v1` migration: refreshes only seeded demo content, preserves learner progress, lesson completions and `ISSUED` reward transactions, keeps original Mathematics sections, and is idempotent on a second run.
 
 Browser journey (requires a running production server and Chrome/Edge):
 
@@ -260,6 +264,8 @@ npm run test:e2e
 ```
 
 **Result:** passed. It exercises the mobile learner journey (sign-in → lesson → pre-assessment → 100% post-assessment → reward issued → duplicate claim rejected), then the desktop sponsor dashboard and the one-click timeout-after-delivery reconciliation demonstration, then the fast seeded-demo-learner claim and duplicate path. Screenshots are written to `%TEMP%\caimex` (or `E2E_ARTIFACTS`); copies of the final run are in [`docs/screenshots/`](docs/screenshots/). Set `CHROME_PATH` if Chrome is not at the default Windows path.
+
+Zimbabwe content/layout verification runs against an isolated server and temp DB (`audit/zimbabwe-pack/verify.mjs`, port 4511 by default); evidence is written to `audit/zimbabwe-pack/results.json` with screenshots in `audit/zimbabwe-pack/screenshots/`. **Result (8 December 2026): 14/14 checks pass** — all three lessons show Zimbabwe sections and load their SVG illustrations, no horizontal overflow at 1440/390/320 px, Shona and Ndebele preferences persist, and draft-translation notices appear. See [`docs/ZIMBABWE_EDUCATION_PACK.md`](docs/ZIMBABWE_EDUCATION_PACK.md) for the full report.
 
 **Fallback demo assets** (captured from the final browser run):
 `docs/screenshots/home-mobile.png`, `lesson-mobile.png`, `reward-issued-mobile.png`, `demo-learner-mobile.png`, `sponsor-dashboard-desktop.png`, `reconciliation-demo-desktop.png`.
@@ -343,7 +349,7 @@ This is a single-process Node application with a local SQLite file. It is suitab
 - **No learner session/auth token.** Learner actions carry a learner ID supplied by the client after demo sign-in. Eligibility and scoring are still server-side, but a production system must bind requests to authenticated sessions and add OTP/school verification.
 - **Sponsor dashboard is unauthenticated** in the prototype; it is a demo login-less dashboard, not production access control.
 - **Monetary pricing is TBD.** The business model and provider pricing are not configured. No wholesale prices, revenue shares or telco agreements are claimed.
-- **One subject/campaign.** Multi-subject, school administration and multi-language support are out of scope.
+- **Three demo subjects, partial localisation.** Mathematics, Combined Science and Geography campaigns exist; Shona and Ndebele lesson/question translations are unreviewed drafts marked `DRAFT_REQUIRES_HUMAN_REVIEW`, not professionally validated. School administration and additional country packs are out of scope for this phase.
 - **SQLite single-process limits.** No horizontal scaling, and the in-process auto-reconciler needs manual reconciliation after a restart if it was interrupted.
 - **Seeded/ledger data is demonstration data**, labelled in the UI. It is not a real sponsor or real learner history.
 - **No AI tutor/hints, SMS, offline assessment submission or downloadable lessons.**

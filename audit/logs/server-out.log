@@ -1,0 +1,3 @@
+[edureward] API listening on http://localhost:4010
+[edureward] Connectivity provider: SIMULATED (no real telco network contacted)
+[edureward] Reward engine: maxAttempts=3, expiry=30min, dailyLimit=5

@@ -1,0 +1,785 @@
+[
+  {
+    "id": "A-01",
+    "feature": "Health endpoint reports engine config",
+    "expected": "ok:true with engine + features",
+    "actual": "ok:true with engine + features",
+    "result": "PASS",
+    "severity": null,
+    "evidence": null
+  },
+  {
+    "id": "A-02-multiSubject",
+    "feature": "Feature flag multiSubject advertised and endpoint exists",
+    "expected": "true",
+    "actual": "true",
+    "result": "PASS",
+    "severity": null,
+    "evidence": null
+  },
+  {
+    "id": "A-02-communityFund",
+    "feature": "Feature flag communityFund advertised and endpoint exists",
+    "expected": "true",
+    "actual": "true",
+    "result": "PASS",
+    "severity": null,
+    "evidence": null
+  },
+  {
+    "id": "A-02-sponsorApplications",
+    "feature": "Feature flag sponsorApplications advertised and endpoint exists",
+    "expected": "true",
+    "actual": "true",
+    "result": "PASS",
+    "severity": null,
+    "evidence": null
+  },
+  {
+    "id": "A-03",
+    "feature": "Languages advertised en/sn/nd",
+    "expected": "[\"en\",\"sn\",\"nd\"]",
+    "actual": "[\"en\",\"sn\",\"nd\"]",
+    "result": "PASS",
+    "severity": null,
+    "evidence": null
+  },
+  {
+    "id": "A-04",
+    "feature": "Three subject campaigns listed publicly",
+    "expected": "3 campaigns",
+    "actual": "3 campaigns",
+    "result": "PASS",
+    "severity": null,
+    "evidence": null
+  },
+  {
+    "id": "A-05",
+    "feature": "Subjects are distinct (Maths/Science/Geography)",
+    "expected": "Mathematics|Combined Science|Geography",
+    "actual": "Mathematics|Combined Science|Geography",
+    "result": "PASS",
+    "severity": null,
+    "evidence": null
+  },
+  {
+    "id": "C-01",
+    "feature": "Invalid phone rejected",
+    "expected": "400 INVALID_PHONE",
+    "actual": "400 INVALID_PHONE",
+    "result": "PASS",
+    "severity": null,
+    "evidence": null
+  },
+  {
+    "id": "C-02",
+    "feature": "Too-short name rejected",
+    "expected": "400",
+    "actual": "400",
+    "result": "PASS",
+    "severity": null,
+    "evidence": null
+  },
+  {
+    "id": "C-03",
+    "feature": "Learner sign-up creates session",
+    "expected": "learner id returned",
+    "actual": "learner id returned",
+    "result": "PASS",
+    "severity": null,
+    "evidence": null
+  },
+  {
+    "id": "C-04",
+    "feature": "Learner can read own profile",
+    "expected": "200 own id",
+    "actual": "200 own id",
+    "result": "PASS",
+    "severity": null,
+    "evidence": null
+  },
+  {
+    "id": "C-05",
+    "feature": "Learner cannot read another learner profile",
+    "expected": "403",
+    "actual": "403",
+    "result": "PASS",
+    "severity": null,
+    "evidence": null
+  },
+  {
+    "id": "C-06",
+    "feature": "Unauthenticated learner read rejected",
+    "expected": "401",
+    "actual": "401",
+    "result": "PASS",
+    "severity": null,
+    "evidence": null
+  },
+  {
+    "id": "C-07",
+    "feature": "POST blocked before lesson completion",
+    "expected": "403 LESSON_REQUIRED",
+    "actual": "403 LESSON_REQUIRED",
+    "result": "PASS",
+    "severity": null,
+    "evidence": null
+  },
+  {
+    "id": "C-08",
+    "feature": "POST blocked before PRE completion",
+    "expected": "403 PRE_REQUIRED",
+    "actual": "403 PRE_REQUIRED",
+    "result": "PASS",
+    "severity": null,
+    "evidence": null
+  },
+  {
+    "id": "C-09",
+    "feature": "Assessment payload exposes no answer key",
+    "expected": "no correctIndex/explanation",
+    "actual": "no correctIndex/explanation",
+    "result": "PASS",
+    "severity": null,
+    "evidence": null
+  },
+  {
+    "id": "C-10",
+    "feature": "PRE submission scored server-side",
+    "expected": "attempt recorded",
+    "actual": "attempt recorded",
+    "result": "PASS",
+    "severity": null,
+    "evidence": null
+  },
+  {
+    "id": "C-11",
+    "feature": "Session single-use enforced",
+    "expected": "409 SESSION_USED",
+    "actual": "409 SESSION_USED",
+    "result": "PASS",
+    "severity": null,
+    "evidence": null
+  },
+  {
+    "id": "C-12",
+    "feature": "Client-supplied score ignored (session already used)",
+    "expected": "409",
+    "actual": "409",
+    "result": "PASS",
+    "severity": null,
+    "evidence": null
+  },
+  {
+    "id": "C-13",
+    "feature": "Full learner journey: lessonâ†’PREâ†’POST pass (Combined Science)",
+    "expected": "passed:true + reward issued",
+    "actual": "passed:true + reward issued",
+    "result": "PASS",
+    "severity": null,
+    "evidence": null
+  },
+  {
+    "id": "C-14",
+    "feature": "Duplicate claim returns same transaction, no new reward",
+    "expected": "same id tx_2fce9f1bd79d49e1",
+    "actual": "same id tx_2fce9f1bd79d49e1",
+    "result": "PASS",
+    "severity": null,
+    "evidence": null
+  },
+  {
+    "id": "C-15",
+    "feature": "6 parallel duplicate claims â†’ 1 transaction",
+    "expected": "1 unique id",
+    "actual": "1 unique id",
+    "result": "PASS",
+    "severity": null,
+    "evidence": null
+  },
+  {
+    "id": "C-16",
+    "feature": "Exactly one RESERVE event after parallel claims",
+    "expected": "1",
+    "actual": "1",
+    "result": "PASS",
+    "severity": null,
+    "evidence": null
+  },
+  {
+    "id": "C-17",
+    "feature": "Claim for another learner rejected",
+    "expected": "403 LEARNER_SESSION_MISMATCH",
+    "actual": "403 LEARNER_SESSION_MISMATCH",
+    "result": "PASS",
+    "severity": null,
+    "evidence": null
+  },
+  {
+    "id": "C-18",
+    "feature": "Amount tampering ignored (campaign reward_mb used)",
+    "expected": "50MB",
+    "actual": "50MB",
+    "result": "PASS",
+    "severity": null,
+    "evidence": null
+  },
+  {
+    "id": "C-19",
+    "feature": "My Rewards lists the transaction (persisted)",
+    "expected": "listed",
+    "actual": "listed",
+    "result": "PASS",
+    "severity": null,
+    "evidence": null
+  },
+  {
+    "id": "C-20",
+    "feature": "Failing learner gets no reward",
+    "expected": "passed:false, no reward",
+    "actual": "passed:false, no reward",
+    "result": "PASS",
+    "severity": null,
+    "evidence": null
+  },
+  {
+    "id": "C-21",
+    "feature": "Geography journey passes and issues",
+    "expected": "passed + reward",
+    "actual": "passed + reward",
+    "result": "PASS",
+    "severity": null,
+    "evidence": null
+  },
+  {
+    "id": "S-01",
+    "feature": "Wrong sponsor access code rejected",
+    "expected": "401",
+    "actual": "401",
+    "result": "PASS",
+    "severity": null,
+    "evidence": null
+  },
+  {
+    "id": "S-02",
+    "feature": "Cross-origin login rejected (CSRF origin check)",
+    "expected": "403 CSRF_ORIGIN_REJECTED",
+    "actual": "403 CSRF_ORIGIN_REJECTED",
+    "result": "PASS",
+    "severity": null,
+    "evidence": null
+  },
+  {
+    "id": "S-03",
+    "feature": "Sponsor login with demo credentials",
+    "expected": "200",
+    "actual": "200",
+    "result": "PASS",
+    "severity": null,
+    "evidence": null
+  },
+  {
+    "id": "S-04",
+    "feature": "Session cookie flags HttpOnly + SameSite=Lax",
+    "expected": "HttpOnly; SameSite=Lax",
+    "actual": "HttpOnly; SameSite=Lax",
+    "result": "PASS",
+    "severity": null,
+    "evidence": null
+  },
+  {
+    "id": "S-05",
+    "feature": "Secure flag absent documented (http localhost)",
+    "expected": "documented",
+    "actual": "documented",
+    "result": "PASS",
+    "severity": null,
+    "evidence": null
+  },
+  {
+    "id": "S-06",
+    "feature": "Sponsor dashboard for own sponsor",
+    "expected": "200 + campaigns",
+    "actual": "200 + campaigns",
+    "result": "PASS",
+    "severity": null,
+    "evidence": null
+  },
+  {
+    "id": "S-07",
+    "feature": "Sponsor cannot read another sponsor dashboard",
+    "expected": "403",
+    "actual": "403",
+    "result": "PASS",
+    "severity": null,
+    "evidence": null
+  },
+  {
+    "id": "S-08",
+    "feature": "Sponsor blocked from admin routes",
+    "expected": "403",
+    "actual": "403",
+    "result": "PASS",
+    "severity": null,
+    "evidence": null
+  },
+  {
+    "id": "S-09",
+    "feature": "Sponsor creates campaign",
+    "expected": "201 + id",
+    "actual": "201 + id",
+    "result": "PASS",
+    "severity": null,
+    "evidence": null
+  },
+  {
+    "id": "S-10",
+    "feature": "Invalid subject rejected",
+    "expected": "400",
+    "actual": "400",
+    "result": "PASS",
+    "severity": null,
+    "evidence": null
+  },
+  {
+    "id": "S-11",
+    "feature": "Learner cannot create campaigns",
+    "expected": "403/401",
+    "actual": "403/401",
+    "result": "PASS",
+    "severity": null,
+    "evidence": null
+  },
+  {
+    "id": "S-12",
+    "feature": "CSV report",
+    "expected": "200 csv",
+    "actual": "500",
+    "result": "FAIL",
+    "severity": "Medium",
+    "evidence": null
+  },
+  {
+    "id": "F-01",
+    "feature": "Contribution creation",
+    "expected": "201 PENDING",
+    "actual": "401 {\"error\":{\"code\":\"AUTH_REQUIRED\",\"message\":\"Sign in as an administrator.\"}}",
+    "result": "FAIL",
+    "severity": "High",
+    "evidence": null
+  },
+  {
+    "id": "F-02",
+    "feature": "Simulated payment labelling",
+    "expected": "label present",
+    "actual": "missing",
+    "result": "FAIL",
+    "severity": "Medium",
+    "evidence": null
+  },
+  {
+    "id": "F-03",
+    "feature": "Pending contribution does NOT increase available funds",
+    "expected": "unchanged",
+    "actual": "unchanged",
+    "result": "PASS",
+    "severity": null,
+    "evidence": null
+  },
+  {
+    "id": "F-04",
+    "feature": "Amount validation",
+    "expected": "all 400",
+    "actual": "401,401,401,401,401",
+    "result": "FAIL",
+    "severity": "High",
+    "evidence": null
+  },
+  {
+    "id": "F-05",
+    "feature": "Contribution confirm",
+    "expected": "200",
+    "actual": "401",
+    "result": "FAIL",
+    "severity": "High",
+    "evidence": null
+  },
+  {
+    "id": "F-06",
+    "feature": "Available funds math",
+    "expected": "+1000c",
+    "actual": "0 â†’ undefined",
+    "result": "FAIL",
+    "severity": "High",
+    "evidence": null
+  },
+  {
+    "id": "F-07",
+    "feature": "Duplicate confirm",
+    "expected": "duplicate:true",
+    "actual": "{\"error\":{\"code\":\"AUTH_REQUIRED\",\"message\":\"Sign in as an administrator.\"}}",
+    "result": "FAIL",
+    "severity": "Critical",
+    "evidence": null
+  },
+  {
+    "id": "F-08",
+    "feature": "Anonymous contribution",
+    "expected": "anonymous flag",
+    "actual": "{\"error\":{\"code\":\"AUTH_REQUIRED\",\"message\":\"Sign in as an administrator.\"}}",
+    "result": "PARTIAL",
+    "severity": "Low",
+    "evidence": null
+  },
+  {
+    "id": "F-09",
+    "feature": "Fail contribution",
+    "expected": "200",
+    "actual": "401",
+    "result": "FAIL",
+    "severity": "Medium",
+    "evidence": null
+  },
+  {
+    "id": "F-10",
+    "feature": "Duplicate submission",
+    "expected": "same id",
+    "actual": "undefined vs undefined",
+    "result": "FAIL",
+    "severity": "High",
+    "evidence": null
+  },
+  {
+    "id": "F-00",
+    "feature": "Admin-signed contribution succeeds (public endpoint behind accidental admin gate)",
+    "expected": "-",
+    "actual": "admin -> 201; anon -> 401 (leak confirmed)",
+    "result": "CONFIRMED-DEFECT",
+    "severity": "High",
+    "evidence": "adminRoutes bare router.use(guard) leaks onto /community and /demo"
+  },
+  {
+    "id": "R-04",
+    "feature": "Sponsor blocked from /demo/* (dashboard Reconciliation + Reset buttons break)",
+    "expected": "200 for sponsor role",
+    "actual": "403 ADMIN_REQUIRED",
+    "result": "CONFIRMED-DEFECT",
+    "severity": "High",
+    "evidence": "Same mount-order leak: /demo mounted after adminRoutes"
+  },
+  {
+    "id": "F-11",
+    "feature": "Allocation cannot exceed confirmed funds",
+    "expected": "409 INSUFFICIENT_CONFIRMED_FUNDS",
+    "actual": "409 INSUFFICIENT_CONFIRMED_FUNDS",
+    "result": "PASS",
+    "severity": null,
+    "evidence": null
+  },
+  {
+    "id": "F-12",
+    "feature": "Unauthorised reversal",
+    "expected": "403",
+    "actual": "401",
+    "result": "FAIL",
+    "severity": "High",
+    "evidence": null
+  },
+  {
+    "id": "F-13",
+    "feature": "Admin records verified provider price",
+    "expected": "201",
+    "actual": "201",
+    "result": "PASS",
+    "severity": null,
+    "evidence": null
+  },
+  {
+    "id": "F-14",
+    "feature": "Allocation",
+    "expected": "201",
+    "actual": "409 {\"error\":{\"code\":\"INSUFFICIENT_CONFIRMED_FUNDS\",\"message\":\"Allocation cannot exceed available confirmed funds.\"}}",
+    "result": "FAIL",
+    "severity": "High",
+    "evidence": null
+  },
+  {
+    "id": "F-15",
+    "feature": "Data purchase",
+    "expected": "201",
+    "actual": "404 {\"error\":{\"code\":\"ALLOCATION_NOT_FOUND\",\"message\":\"Allocation not found.\"}}",
+    "result": "FAIL",
+    "severity": "High",
+    "evidence": null
+  },
+  {
+    "id": "F-16",
+    "feature": "Community purchase does NOT increase campaign reward budget",
+    "expected": "budget increases by purchased MB",
+    "actual": "budget unchanged: 10000 â†’ 10000",
+    "result": "CONFIRMED-DEFECT",
+    "severity": "High",
+    "evidence": "Community money never reaches the reward engine"
+  },
+  {
+    "id": "G-01",
+    "feature": "TIMEOUT_AFTER â†’ RECONCILIATION â†’ ISSUED without re-send",
+    "expected": "ISSUED",
+    "actual": "ISSUED",
+    "result": "PASS",
+    "severity": null,
+    "evidence": null
+  },
+  {
+    "id": "G-02",
+    "feature": "Exactly one ISSUE_ATTEMPT (no double delivery)",
+    "expected": "1",
+    "actual": "1",
+    "result": "PASS",
+    "severity": null,
+    "evidence": null
+  },
+  {
+    "id": "G-03",
+    "feature": "TIMEOUT_BEFORE retains budget in RETRY/RECONCILIATION",
+    "expected": "RETRY/RECONCILIATION",
+    "actual": "RETRY/RECONCILIATION",
+    "result": "PASS",
+    "severity": null,
+    "evidence": null
+  },
+  {
+    "id": "G-04",
+    "feature": "Retry reuses idempotency key and issues once",
+    "expected": "ISSUED",
+    "actual": "ISSUED",
+    "result": "PASS",
+    "severity": null,
+    "evidence": null
+  },
+  {
+    "id": "G-05",
+    "feature": "HARD_REJECT â†’ TERMINAL_FAILURE with budget release",
+    "expected": "TERMINAL_FAILURE",
+    "actual": "TERMINAL_FAILURE",
+    "result": "PASS",
+    "severity": null,
+    "evidence": null
+  },
+  {
+    "id": "G-06",
+    "feature": "One provider row per logical transaction",
+    "expected": "1",
+    "actual": "1",
+    "result": "PASS",
+    "severity": null,
+    "evidence": null
+  },
+  {
+    "id": "B-01",
+    "feature": "Capacity guard blocks third claim",
+    "expected": "CAPACITY_EXHAUSTED",
+    "actual": "CAPACITY_EXHAUSTED",
+    "result": "PASS",
+    "severity": null,
+    "evidence": null
+  },
+  {
+    "id": "B-02",
+    "feature": "Budget exhausted after single reward",
+    "expected": "BUDGET_EXHAUSTED for 2nd",
+    "actual": "BUDGET_EXHAUSTED for 2nd",
+    "result": "PASS",
+    "severity": null,
+    "evidence": null
+  },
+  {
+    "id": "B-03",
+    "feature": "Concurrent claims: exactly one winner",
+    "expected": "1 ISSUED, others 409",
+    "actual": "1 ISSUED, others 409",
+    "result": "PASS",
+    "severity": null,
+    "evidence": null
+  },
+  {
+    "id": "H-01",
+    "feature": "Malformed JSON â†’ 400",
+    "expected": "400",
+    "actual": "400",
+    "result": "PASS",
+    "severity": null,
+    "evidence": null
+  },
+  {
+    "id": "H-02",
+    "feature": "SQL payload stored as inert text (parameterised queries)",
+    "expected": "200, no error",
+    "actual": "200, no error",
+    "result": "PASS",
+    "severity": null,
+    "evidence": null
+  },
+  {
+    "id": "H-03",
+    "feature": "XSS payload stored as text (React escapes; no innerHTML sinks)",
+    "expected": "200 stored as text",
+    "actual": "200 stored as text",
+    "result": "PASS",
+    "severity": null,
+    "evidence": null
+  },
+  {
+    "id": "H-04",
+    "feature": "Excessively long input rejected",
+    "expected": "400",
+    "actual": "400",
+    "result": "PASS",
+    "severity": null,
+    "evidence": null
+  },
+  {
+    "id": "H-05",
+    "feature": "404 handling",
+    "expected": "404",
+    "actual": "401",
+    "result": "FAIL",
+    "severity": "Low",
+    "evidence": null
+  },
+  {
+    "id": "H-06",
+    "feature": "Method handling",
+    "expected": "404",
+    "actual": "401",
+    "result": "FAIL",
+    "severity": "Low",
+    "evidence": null
+  },
+  {
+    "id": "H-07",
+    "feature": "Demo reset blocked for learners",
+    "expected": "401/403",
+    "actual": "401/403",
+    "result": "PASS",
+    "severity": null,
+    "evidence": null
+  },
+  {
+    "id": "H-08",
+    "feature": "Admin audit requires session",
+    "expected": "401",
+    "actual": "401",
+    "result": "PASS",
+    "severity": null,
+    "evidence": null
+  },
+  {
+    "id": "H-09",
+    "feature": "Path traversal on static files blocked",
+    "expected": "no source leak",
+    "actual": "no source leak",
+    "result": "PASS",
+    "severity": null,
+    "evidence": null
+  },
+  {
+    "id": "H-10",
+    "feature": "Contribution lookup gated",
+    "expected": "401",
+    "actual": "401",
+    "result": "PASS",
+    "severity": null,
+    "evidence": null
+  },
+  {
+    "id": "H-11",
+    "feature": "Rate limiter engages under load",
+    "expected": "429 within 130 requests",
+    "actual": "429 within 130 requests",
+    "result": "PASS",
+    "severity": null,
+    "evidence": null
+  },
+  {
+    "id": "H-12",
+    "feature": "Rate limit window recovers or stays limited (documented behaviour)",
+    "expected": "observed",
+    "actual": "observed",
+    "result": "PASS",
+    "severity": null,
+    "evidence": null
+  },
+  {
+    "id": "R-01",
+    "feature": "Demo reset",
+    "expected": "200",
+    "actual": "403 {\"error\":{\"code\":\"ADMIN_REQUIRED\",\"message\":\"Administrator access required.\"}}",
+    "result": "FAIL",
+    "severity": "Medium",
+    "evidence": null
+  },
+  {
+    "id": "R-02",
+    "feature": "Reset completeness",
+    "expected": "3",
+    "actual": "6",
+    "result": "FAIL",
+    "severity": "Medium",
+    "evidence": null
+  },
+  {
+    "id": "R-03",
+    "feature": "Demo reset scope",
+    "expected": "resets ONLY demo data",
+    "actual": "resetDb() rebuilds EVERY table (verified in db.js:102) â€” would destroy real sponsor applications",
+    "result": "CONFIRMED-DEFECT",
+    "severity": "High",
+    "evidence": "Design weakness for production use"
+  },
+  {
+    "id": "F-06b",
+    "feature": "Confirmed contribution raises available funds (admin channel)",
+    "expected": "-",
+    "actual": "available 700 -> 2700 cents",
+    "result": "PASS",
+    "severity": null,
+    "evidence": null
+  },
+  {
+    "id": "F-13b",
+    "feature": "Verified provider price exists for conversion",
+    "expected": "-",
+    "actual": "priceId=price_e6f8c7617de54b60",
+    "result": "PASS",
+    "severity": null,
+    "evidence": null
+  },
+  {
+    "id": "F-14b",
+    "feature": "Allocation within confirmed funds",
+    "expected": "-",
+    "actual": "201 {\"allocation\":{\"id\":\"alloc_bef19ebac2e2405d\",\"reference\":\"ALLOC-MXEJS0XV-2405D\",\"campaign_id\":\"cmp_form3_science_demo\",\"",
+    "result": "PASS",
+    "severity": null,
+    "evidence": null
+  },
+  {
+    "id": "F-15b",
+    "feature": "Data purchase converts cents to MB",
+    "expected": "-",
+    "actual": "201 dataMb=1000",
+    "result": "PASS",
+    "severity": null,
+    "evidence": null
+  },
+  {
+    "id": "F-16b",
+    "feature": "Community purchase increases campaign reward budget (loop closure)",
+    "expected": "-",
+    "actual": "budget 10000 -> 10000 MB after purchasing 1000 MB",
+    "result": "CONFIRMED-DEFECT",
+    "severity": "High",
+    "evidence": "recordDataPurchase never writes campaigns.budget_mb — community money cannot fund claims"
+  }
+]

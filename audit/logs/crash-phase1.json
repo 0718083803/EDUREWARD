@@ -1,0 +1,12 @@
+{
+  "mode": "TIMEOUT_AFTER",
+  "txId": "tx_ee365901e31c4b83",
+  "statusAfterClaim": "RECONCILIATION",
+  "idemKey": "idem_4120ac49d6d54937",
+  "providerRows": [
+    {
+      "status": "PROCESSED",
+      "mode": "TIMEOUT_AFTER"
+    }
+  ]
+}

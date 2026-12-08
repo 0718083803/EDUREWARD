@@ -1,0 +1,53 @@
+{
+  "results": [
+    {
+      "id": "F-UI-1",
+      "feature": "Sign in as seeded demo learner from campaign page",
+      "result": "DONE",
+      "actual": "{\"found\":true}",
+      "severity": null
+    },
+    {
+      "id": "F-UI-2",
+      "feature": "Actions available to a signed-in learner on the campaign page",
+      "result": "EVIDENCE",
+      "actual": "A:EduRewardLearn. Prove. Unlock. | SELECT:EnglishShonaNdebele | BUTTON:submit | A:All campaigns | BUTTON:Claim 50 MB data | A:Open lesson",
+      "severity": null
+    },
+    {
+      "id": "F-UI-3",
+      "feature": "Claim action executes from the UI",
+      "result": "DONE",
+      "actual": "clicked \"Claim 50 MB data\"; page now shows: 50 MB of sponsored data by completing a short linear equations lesson and passing the post-assessment at 60% or higher. Sponsored by the Zim",
+      "severity": null
+    },
+    {
+      "id": "F-UI-4",
+      "feature": "Lesson download action",
+      "result": "DONE",
+      "actual": "Downloads",
+      "severity": null
+    },
+    {
+      "id": "F-UI-5",
+      "feature": "Saved lesson listed on /downloads while offline",
+      "result": "FAIL",
+      "actual": "EduReward Language English Shona Ndebele  AVAILABLE WITHOUT INTERNET  My downloaded lessons  Read saved lessons, examples and diagrams offline. Assessments, scoring and rewards alw",
+      "severity": "High"
+    },
+    {
+      "id": "F-UI-7",
+      "feature": "Contribution submitted via UI produces a receipt/reference",
+      "result": "PASS",
+      "actual": "EduReward Language English Shona Ndebele Community Fund Simulated payments EduReward Community Fund  Your contribution helps fund internet access for learners who demonstrate their learning through Ed",
+      "severity": null
+    },
+    {
+      "id": "F-UI-8",
+      "feature": "Sponsor form validation messages",
+      "result": "PARTIAL",
+      "actual": "EduReward Language English Shona Ndebele Become a Sponsor Prototype · no organisation verification Become a Sponsor  Tell us how your organisation wants to support verified learning.  ORGANISATION NAME ORGANISATION TYPE ",
+      "severity": "Low"
+    }
+  ]
+}

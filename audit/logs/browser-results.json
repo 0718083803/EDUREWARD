@@ -1,0 +1,837 @@
+{
+  "results": [
+    {
+      "id": "B-desktop/",
+      "feature": "Page renders at desktop",
+      "result": "PASS",
+      "actual": "overflow=false brokenImgs=0 h1=\"Learn. Prove. Unlock.\"",
+      "severity": null,
+      "evidence": "screenshot desktop/"
+    },
+    {
+      "id": "B-desktop/campaigns/cmp_form3_maths_demo",
+      "feature": "Page renders at desktop",
+      "result": "PASS",
+      "actual": "overflow=false brokenImgs=0 h1=\"Form 3 Mathematics Learning Programme\"",
+      "severity": null,
+      "evidence": "screenshot desktop/campaigns/cmp_form3_maths_demo"
+    },
+    {
+      "id": "B-desktop/campaigns/cmp_form3_science_demo",
+      "feature": "Page renders at desktop",
+      "result": "PASS",
+      "actual": "overflow=false brokenImgs=0 h1=\"Form 3 Combined Science Learning Programme\"",
+      "severity": null,
+      "evidence": "screenshot desktop/campaigns/cmp_form3_science_demo"
+    },
+    {
+      "id": "B-desktop/campaigns/cmp_form3_geography_demo",
+      "feature": "Page renders at desktop",
+      "result": "PASS",
+      "actual": "overflow=false brokenImgs=0 h1=\"Form 3 Geography Learning Programme\"",
+      "severity": null,
+      "evidence": "screenshot desktop/campaigns/cmp_form3_geography_demo"
+    },
+    {
+      "id": "B-desktop/my-rewards",
+      "feature": "Page renders at desktop",
+      "result": "PASS",
+      "actual": "overflow=false brokenImgs=0 h1=\"My rewards\"",
+      "severity": null,
+      "evidence": "screenshot desktop/my-rewards"
+    },
+    {
+      "id": "B-desktop/downloads",
+      "feature": "Page renders at desktop",
+      "result": "PASS",
+      "actual": "overflow=false brokenImgs=0 h1=\"My downloaded lessons\"",
+      "severity": null,
+      "evidence": "screenshot desktop/downloads"
+    },
+    {
+      "id": "B-desktop/sponsor",
+      "feature": "Page renders at desktop",
+      "result": "PASS",
+      "actual": "overflow=false brokenImgs=0 h1=\"Sponsor sign-in\"",
+      "severity": null,
+      "evidence": "screenshot desktop/sponsor"
+    },
+    {
+      "id": "B-desktop/become-a-sponsor",
+      "feature": "Page renders at desktop",
+      "result": "PASS",
+      "actual": "overflow=false brokenImgs=0 h1=\"Become a Sponsor\"",
+      "severity": null,
+      "evidence": "screenshot desktop/become-a-sponsor"
+    },
+    {
+      "id": "B-desktop/community-fund",
+      "feature": "Page renders at desktop",
+      "result": "PASS",
+      "actual": "overflow=false brokenImgs=0 h1=\"EduReward Community Fund\"",
+      "severity": null,
+      "evidence": "screenshot desktop/community-fund"
+    },
+    {
+      "id": "B-desktop/admin",
+      "feature": "Page renders at desktop",
+      "result": "PASS",
+      "actual": "overflow=false brokenImgs=0 h1=\"Administrator sign-in\"",
+      "severity": null,
+      "evidence": "screenshot desktop/admin"
+    },
+    {
+      "id": "B-desktop/sponsor/new",
+      "feature": "Page renders at desktop",
+      "result": "PASS",
+      "actual": "overflow=false brokenImgs=0 h1=\"\"",
+      "severity": null,
+      "evidence": "screenshot desktop/sponsor/new"
+    },
+    {
+      "id": "B-mobile/",
+      "feature": "Page renders at mobile",
+      "result": "PASS",
+      "actual": "overflow=false brokenImgs=0 h1=\"Learn. Prove. Unlock.\"",
+      "severity": null,
+      "evidence": "screenshot mobile/"
+    },
+    {
+      "id": "B-mobile/campaigns/cmp_form3_maths_demo",
+      "feature": "Page renders at mobile",
+      "result": "PASS",
+      "actual": "overflow=false brokenImgs=0 h1=\"Form 3 Mathematics Learning Programme\"",
+      "severity": null,
+      "evidence": "screenshot mobile/campaigns/cmp_form3_maths_demo"
+    },
+    {
+      "id": "B-mobile/campaigns/cmp_form3_science_demo",
+      "feature": "Page renders at mobile",
+      "result": "PASS",
+      "actual": "overflow=false brokenImgs=0 h1=\"Form 3 Combined Science Learning Programme\"",
+      "severity": null,
+      "evidence": "screenshot mobile/campaigns/cmp_form3_science_demo"
+    },
+    {
+      "id": "B-mobile/campaigns/cmp_form3_geography_demo",
+      "feature": "Page renders at mobile",
+      "result": "PASS",
+      "actual": "overflow=false brokenImgs=0 h1=\"Form 3 Geography Learning Programme\"",
+      "severity": null,
+      "evidence": "screenshot mobile/campaigns/cmp_form3_geography_demo"
+    },
+    {
+      "id": "B-mobile/my-rewards",
+      "feature": "Page renders at mobile",
+      "result": "PASS",
+      "actual": "overflow=false brokenImgs=0 h1=\"My rewards\"",
+      "severity": null,
+      "evidence": "screenshot mobile/my-rewards"
+    },
+    {
+      "id": "B-mobile/downloads",
+      "feature": "Page renders at mobile",
+      "result": "PASS",
+      "actual": "overflow=false brokenImgs=0 h1=\"My downloaded lessons\"",
+      "severity": null,
+      "evidence": "screenshot mobile/downloads"
+    },
+    {
+      "id": "B-mobile/sponsor",
+      "feature": "Page renders at mobile",
+      "result": "PASS",
+      "actual": "overflow=false brokenImgs=0 h1=\"Sponsor sign-in\"",
+      "severity": null,
+      "evidence": "screenshot mobile/sponsor"
+    },
+    {
+      "id": "B-mobile/become-a-sponsor",
+      "feature": "Page renders at mobile",
+      "result": "PASS",
+      "actual": "overflow=false brokenImgs=0 h1=\"Become a Sponsor\"",
+      "severity": null,
+      "evidence": "screenshot mobile/become-a-sponsor"
+    },
+    {
+      "id": "B-mobile/community-fund",
+      "feature": "Page renders at mobile",
+      "result": "PASS",
+      "actual": "overflow=false brokenImgs=0 h1=\"EduReward Community Fund\"",
+      "severity": null,
+      "evidence": "screenshot mobile/community-fund"
+    },
+    {
+      "id": "B-mobile/admin",
+      "feature": "Page renders at mobile",
+      "result": "PASS",
+      "actual": "overflow=false brokenImgs=0 h1=\"Administrator sign-in\"",
+      "severity": null,
+      "evidence": "screenshot mobile/admin"
+    },
+    {
+      "id": "B-mobile/sponsor/new",
+      "feature": "Page renders at mobile",
+      "result": "PASS",
+      "actual": "overflow=false brokenImgs=0 h1=\"\"",
+      "severity": null,
+      "evidence": "screenshot mobile/sponsor/new"
+    },
+    {
+      "id": "B-narrow/",
+      "feature": "Page renders at narrow",
+      "result": "PASS",
+      "actual": "overflow=false brokenImgs=0 h1=\"Learn. Prove. Unlock.\"",
+      "severity": null,
+      "evidence": "screenshot narrow/"
+    },
+    {
+      "id": "B-narrow/campaigns/cmp_form3_maths_demo",
+      "feature": "Page renders at narrow",
+      "result": "PASS",
+      "actual": "overflow=false brokenImgs=0 h1=\"Form 3 Mathematics Learning Programme\"",
+      "severity": null,
+      "evidence": "screenshot narrow/campaigns/cmp_form3_maths_demo"
+    },
+    {
+      "id": "B-narrow/campaigns/cmp_form3_science_demo",
+      "feature": "Page renders at narrow",
+      "result": "PASS",
+      "actual": "overflow=false brokenImgs=0 h1=\"Form 3 Combined Science Learning Programme\"",
+      "severity": null,
+      "evidence": "screenshot narrow/campaigns/cmp_form3_science_demo"
+    },
+    {
+      "id": "B-narrow/campaigns/cmp_form3_geography_demo",
+      "feature": "Page renders at narrow",
+      "result": "PASS",
+      "actual": "overflow=false brokenImgs=0 h1=\"Form 3 Geography Learning Programme\"",
+      "severity": null,
+      "evidence": "screenshot narrow/campaigns/cmp_form3_geography_demo"
+    },
+    {
+      "id": "B-narrow/my-rewards",
+      "feature": "Page renders at narrow",
+      "result": "PASS",
+      "actual": "overflow=false brokenImgs=0 h1=\"My rewards\"",
+      "severity": null,
+      "evidence": "screenshot narrow/my-rewards"
+    },
+    {
+      "id": "B-narrow/downloads",
+      "feature": "Page renders at narrow",
+      "result": "PASS",
+      "actual": "overflow=false brokenImgs=0 h1=\"My downloaded lessons\"",
+      "severity": null,
+      "evidence": "screenshot narrow/downloads"
+    },
+    {
+      "id": "B-narrow/sponsor",
+      "feature": "Page renders at narrow",
+      "result": "PASS",
+      "actual": "overflow=false brokenImgs=0 h1=\"Sponsor sign-in\"",
+      "severity": null,
+      "evidence": "screenshot narrow/sponsor"
+    },
+    {
+      "id": "B-narrow/become-a-sponsor",
+      "feature": "Page renders at narrow",
+      "result": "PASS",
+      "actual": "overflow=false brokenImgs=0 h1=\"Become a Sponsor\"",
+      "severity": null,
+      "evidence": "screenshot narrow/become-a-sponsor"
+    },
+    {
+      "id": "B-narrow/community-fund",
+      "feature": "Page renders at narrow",
+      "result": "PASS",
+      "actual": "overflow=false brokenImgs=0 h1=\"EduReward Community Fund\"",
+      "severity": null,
+      "evidence": "screenshot narrow/community-fund"
+    },
+    {
+      "id": "B-narrow/admin",
+      "feature": "Page renders at narrow",
+      "result": "PASS",
+      "actual": "overflow=false brokenImgs=0 h1=\"Administrator sign-in\"",
+      "severity": null,
+      "evidence": "screenshot narrow/admin"
+    },
+    {
+      "id": "B-narrow/sponsor/new",
+      "feature": "Page renders at narrow",
+      "result": "PASS",
+      "actual": "overflow=false brokenImgs=0 h1=\"\"",
+      "severity": null,
+      "evidence": "screenshot narrow/sponsor/new"
+    },
+    {
+      "id": "B-CONSOLE",
+      "feature": "Console errors detected",
+      "result": "FAIL",
+      "actual": "[{\"page\":\"http://localhost:4020/sponsor\",\"text\":\"Failed to load resource: the server responded with a status of 401 (Unauthorized)\"},{\"page\":\"http://localhost:4020/sponsor\",\"text\":\"Failed to load resource: the server responded with a status of 401 (Unauthorized)\"},{\"page\":\"http://localhost:4020/spon",
+      "severity": "Medium",
+      "evidence": "browser console capture"
+    },
+    {
+      "id": "B-NET",
+      "feature": "No unexpected failed requests",
+      "result": "PASS",
+      "actual": "9 total 4xx/5xx, of which 401: 9",
+      "severity": null,
+      "evidence": null
+    },
+    {
+      "id": "C-UI-open-maths-campaign",
+      "feature": "Button not found: open-maths-campaign",
+      "result": "NOT TESTED",
+      "actual": "visible buttons: EduRewardLearn. Prove. Unlock. | Campaigns | My rewards | Downloads | Sponsor dashboard | Become a Sponsor | Community Fund | Admin | Learner sign-in | Browse campaigns | Sponsor dashboard | Become a Sponsor | Community Fund | Open campaign | Open campaign | Open campaign | Open cam",
+      "severity": "Medium",
+      "evidence": null
+    },
+    {
+      "id": "C-UI-claim-reward",
+      "feature": "Button not found: claim-reward",
+      "result": "NOT TESTED",
+      "actual": "visible buttons: EduRewardLearn. Prove. Unlock. | Campaigns | My rewards | Downloads | Sponsor dashboard | Become a Sponsor | Community Fund | Admin | Browse campaigns | Sponsor dashboard | Become a Sponsor | Community Fund | Open campaign | Open campaign | Open campaign | Open campaign | Open campa",
+      "severity": "Medium",
+      "evidence": null
+    },
+    {
+      "id": "C-UI-claim",
+      "feature": "Claim outcome unclear",
+      "result": "PARTIAL",
+      "actual": "EduReward Language English Shona Ndebele Sponsored learning, verified Prototype · simulated telco Learn. Prove. Unlock.  EduReward turns verified learning outcomes into sponsored d",
+      "severity": "Medium",
+      "evidence": null
+    },
+    {
+      "id": "C-UI-open-lesson",
+      "feature": "Button not found: open-lesson",
+      "result": "NOT TESTED",
+      "actual": "visible buttons: EduRewardLearn. Prove. Unlock. | Campaigns | My rewards | Downloads | Sponsor dashboard | Become a Sponsor | Community Fund | Admin | Browse campaigns | Sponsor dashboard | Become a Sponsor | Community Fund | Open campaign | Open campaign | Open campaign | Open campaign | Open campa",
+      "severity": "Medium",
+      "evidence": null
+    },
+    {
+      "id": "C-UI-complete-lesson",
+      "feature": "Button not found: complete-lesson",
+      "result": "NOT TESTED",
+      "actual": "visible buttons: EduRewardLearn. Prove. Unlock. | Campaigns | My rewards | Downloads | Sponsor dashboard | Become a Sponsor | Community Fund | Admin | Browse campaigns | Sponsor dashboard | Become a Sponsor | Community Fund | Open campaign | Open campaign | Open campaign | Open campaign | Open campa",
+      "severity": "Medium",
+      "evidence": null
+    },
+    {
+      "id": "D-01",
+      "feature": "Language switch to Shona changes UI text",
+      "result": "PASS",
+      "actual": "before=\"EduReward\nLanguage\nEnglish\nShona\nNdebele\nSponsored learning,\" after=\"EduReward\nMutauro\nEnglish\nShona\nNdebele\nKudzidza kunotsigirw\"",
+      "severity": null,
+      "evidence": null
+    },
+    {
+      "id": "D-02",
+      "feature": "Language choice persists after reload",
+      "result": "PASS",
+      "actual": "afterReload=\"EduReward\nMutauro\nEnglish\nShona\nNdebele\nKudzidza kunotsigirw\"",
+      "severity": null,
+      "evidence": null
+    },
+    {
+      "id": "E-01",
+      "feature": "Lesson download affordance exists",
+      "result": "PASS",
+      "actual": "EduReward Language English Shona Ndebele  AVAILABLE WITHOUT INTERNET  My downloaded lessons  Read saved lessons, examples and diagrams offline. Assessments, sco",
+      "severity": null,
+      "evidence": null
+    },
+    {
+      "id": "E-02",
+      "feature": "App usable offline after download (service worker active)",
+      "result": "PASS",
+      "actual": "swRegistrations=1; page shows: EduReward Language English Shona Ndebele You are offline. Your downloaded lessons are still available. Assessments and rewards need an inter",
+      "severity": null,
+      "evidence": "screenshot offline-3"
+    },
+    {
+      "id": "C-UI-open-downloaded-lesson-offline",
+      "feature": "Button not found: open-downloaded-lesson-offline",
+      "result": "NOT TESTED",
+      "actual": "visible buttons: EduRewardLearn. Prove. Unlock. | Campaigns | My rewards | Downloads | Sponsor dashboard | Become a Sponsor | Community Fund | Admin | My downloaded lessons | Browse campaigns | Keep downloads on this device",
+      "severity": "Medium",
+      "evidence": null
+    },
+    {
+      "id": "E-03",
+      "feature": "Downloaded lesson readable while offline",
+      "result": "PASS",
+      "actual": "EduReward Language English Shona Ndebele You are offline. Your downloaded lessons are still available. Assessments and rewards need an internet connection. My d",
+      "severity": null,
+      "evidence": "screenshot offline-4"
+    },
+    {
+      "id": "J-bytes-home first load",
+      "feature": "Data transferred: home first load",
+      "result": "MEASURED",
+      "actual": "568 bytes over 8 requests (encoded)",
+      "severity": null,
+      "evidence": "CDP Network.dataReceived"
+    },
+    {
+      "id": "J-bytes-campaign page",
+      "feature": "Data transferred: campaign page",
+      "result": "MEASURED",
+      "actual": "4962 bytes over 9 requests (encoded)",
+      "severity": null,
+      "evidence": "CDP Network.dataReceived"
+    },
+    {
+      "id": "J-bytes-home repeat visit",
+      "feature": "Data transferred: home repeat visit",
+      "result": "MEASURED",
+      "actual": "568 bytes over 8 requests (encoded)",
+      "severity": null,
+      "evidence": "CDP Network.dataReceived"
+    },
+    {
+      "id": "J-concurrent",
+      "feature": "20 concurrent API health requests",
+      "result": "MEASURED",
+      "actual": "22ms total",
+      "severity": null,
+      "evidence": null
+    }
+  ],
+  "pageStats": {
+    "desktop:/": {
+      "scrollW": 1425,
+      "innerW": 1440,
+      "overflow": false,
+      "brokenImgs": 0,
+      "imgsNoAlt": 0,
+      "inputsNoLabel": 0,
+      "tinyTargets": 0,
+      "h1": "Learn. Prove. Unlock."
+    },
+    "desktop:/campaigns/cmp_form3_maths_demo": {
+      "scrollW": 1425,
+      "innerW": 1440,
+      "overflow": false,
+      "brokenImgs": 0,
+      "imgsNoAlt": 0,
+      "inputsNoLabel": 0,
+      "tinyTargets": 1,
+      "h1": "Form 3 Mathematics Learning Programme"
+    },
+    "desktop:/campaigns/cmp_form3_science_demo": {
+      "scrollW": 1425,
+      "innerW": 1440,
+      "overflow": false,
+      "brokenImgs": 0,
+      "imgsNoAlt": 0,
+      "inputsNoLabel": 0,
+      "tinyTargets": 1,
+      "h1": "Form 3 Combined Science Learning Programme"
+    },
+    "desktop:/campaigns/cmp_form3_geography_demo": {
+      "scrollW": 1425,
+      "innerW": 1440,
+      "overflow": false,
+      "brokenImgs": 0,
+      "imgsNoAlt": 0,
+      "inputsNoLabel": 0,
+      "tinyTargets": 1,
+      "h1": "Form 3 Geography Learning Programme"
+    },
+    "desktop:/my-rewards": {
+      "scrollW": 1440,
+      "innerW": 1440,
+      "overflow": false,
+      "brokenImgs": 0,
+      "imgsNoAlt": 0,
+      "inputsNoLabel": 0,
+      "tinyTargets": 1,
+      "h1": "My rewards"
+    },
+    "desktop:/downloads": {
+      "scrollW": 1440,
+      "innerW": 1440,
+      "overflow": false,
+      "brokenImgs": 0,
+      "imgsNoAlt": 0,
+      "inputsNoLabel": 0,
+      "tinyTargets": 0,
+      "h1": "My downloaded lessons"
+    },
+    "desktop:/sponsor": {
+      "scrollW": 1440,
+      "innerW": 1440,
+      "overflow": false,
+      "brokenImgs": 0,
+      "imgsNoAlt": 0,
+      "inputsNoLabel": 0,
+      "tinyTargets": 0,
+      "h1": "Sponsor sign-in"
+    },
+    "desktop:/become-a-sponsor": {
+      "scrollW": 1425,
+      "innerW": 1440,
+      "overflow": false,
+      "brokenImgs": 0,
+      "imgsNoAlt": 0,
+      "inputsNoLabel": 6,
+      "tinyTargets": 0,
+      "h1": "Become a Sponsor"
+    },
+    "desktop:/community-fund": {
+      "scrollW": 1425,
+      "innerW": 1440,
+      "overflow": false,
+      "brokenImgs": 0,
+      "imgsNoAlt": 0,
+      "inputsNoLabel": 1,
+      "tinyTargets": 0,
+      "h1": "EduReward Community Fund"
+    },
+    "desktop:/admin": {
+      "scrollW": 1440,
+      "innerW": 1440,
+      "overflow": false,
+      "brokenImgs": 0,
+      "imgsNoAlt": 0,
+      "inputsNoLabel": 0,
+      "tinyTargets": 0,
+      "h1": "Administrator sign-in"
+    },
+    "desktop:/sponsor/new": {
+      "scrollW": 1440,
+      "innerW": 1440,
+      "overflow": false,
+      "brokenImgs": 0,
+      "imgsNoAlt": 0,
+      "inputsNoLabel": 0,
+      "tinyTargets": 0,
+      "h1": ""
+    },
+    "mobile:/": {
+      "scrollW": 375,
+      "innerW": 390,
+      "overflow": false,
+      "brokenImgs": 0,
+      "imgsNoAlt": 0,
+      "inputsNoLabel": 0,
+      "tinyTargets": 0,
+      "h1": "Learn. Prove. Unlock."
+    },
+    "mobile:/campaigns/cmp_form3_maths_demo": {
+      "scrollW": 375,
+      "innerW": 390,
+      "overflow": false,
+      "brokenImgs": 0,
+      "imgsNoAlt": 0,
+      "inputsNoLabel": 0,
+      "tinyTargets": 1,
+      "h1": "Form 3 Mathematics Learning Programme"
+    },
+    "mobile:/campaigns/cmp_form3_science_demo": {
+      "scrollW": 375,
+      "innerW": 390,
+      "overflow": false,
+      "brokenImgs": 0,
+      "imgsNoAlt": 0,
+      "inputsNoLabel": 0,
+      "tinyTargets": 1,
+      "h1": "Form 3 Combined Science Learning Programme"
+    },
+    "mobile:/campaigns/cmp_form3_geography_demo": {
+      "scrollW": 375,
+      "innerW": 390,
+      "overflow": false,
+      "brokenImgs": 0,
+      "imgsNoAlt": 0,
+      "inputsNoLabel": 0,
+      "tinyTargets": 1,
+      "h1": "Form 3 Geography Learning Programme"
+    },
+    "mobile:/my-rewards": {
+      "scrollW": 375,
+      "innerW": 390,
+      "overflow": false,
+      "brokenImgs": 0,
+      "imgsNoAlt": 0,
+      "inputsNoLabel": 0,
+      "tinyTargets": 1,
+      "h1": "My rewards"
+    },
+    "mobile:/downloads": {
+      "scrollW": 375,
+      "innerW": 390,
+      "overflow": false,
+      "brokenImgs": 0,
+      "imgsNoAlt": 0,
+      "inputsNoLabel": 0,
+      "tinyTargets": 0,
+      "h1": "My downloaded lessons"
+    },
+    "mobile:/sponsor": {
+      "scrollW": 390,
+      "innerW": 390,
+      "overflow": false,
+      "brokenImgs": 0,
+      "imgsNoAlt": 0,
+      "inputsNoLabel": 0,
+      "tinyTargets": 0,
+      "h1": "Sponsor sign-in"
+    },
+    "mobile:/become-a-sponsor": {
+      "scrollW": 375,
+      "innerW": 390,
+      "overflow": false,
+      "brokenImgs": 0,
+      "imgsNoAlt": 0,
+      "inputsNoLabel": 6,
+      "tinyTargets": 0,
+      "h1": "Become a Sponsor"
+    },
+    "mobile:/community-fund": {
+      "scrollW": 375,
+      "innerW": 390,
+      "overflow": false,
+      "brokenImgs": 0,
+      "imgsNoAlt": 0,
+      "inputsNoLabel": 1,
+      "tinyTargets": 0,
+      "h1": "EduReward Community Fund"
+    },
+    "mobile:/admin": {
+      "scrollW": 390,
+      "innerW": 390,
+      "overflow": false,
+      "brokenImgs": 0,
+      "imgsNoAlt": 0,
+      "inputsNoLabel": 0,
+      "tinyTargets": 0,
+      "h1": "Administrator sign-in"
+    },
+    "mobile:/sponsor/new": {
+      "scrollW": 390,
+      "innerW": 390,
+      "overflow": false,
+      "brokenImgs": 0,
+      "imgsNoAlt": 0,
+      "inputsNoLabel": 0,
+      "tinyTargets": 0,
+      "h1": ""
+    },
+    "narrow:/": {
+      "scrollW": 305,
+      "innerW": 320,
+      "overflow": false,
+      "brokenImgs": 0,
+      "imgsNoAlt": 0,
+      "inputsNoLabel": 0,
+      "tinyTargets": 0,
+      "h1": "Learn. Prove. Unlock."
+    },
+    "narrow:/campaigns/cmp_form3_maths_demo": {
+      "scrollW": 305,
+      "innerW": 320,
+      "overflow": false,
+      "brokenImgs": 0,
+      "imgsNoAlt": 0,
+      "inputsNoLabel": 0,
+      "tinyTargets": 1,
+      "h1": "Form 3 Mathematics Learning Programme"
+    },
+    "narrow:/campaigns/cmp_form3_science_demo": {
+      "scrollW": 305,
+      "innerW": 320,
+      "overflow": false,
+      "brokenImgs": 0,
+      "imgsNoAlt": 0,
+      "inputsNoLabel": 0,
+      "tinyTargets": 1,
+      "h1": "Form 3 Combined Science Learning Programme"
+    },
+    "narrow:/campaigns/cmp_form3_geography_demo": {
+      "scrollW": 305,
+      "innerW": 320,
+      "overflow": false,
+      "brokenImgs": 0,
+      "imgsNoAlt": 0,
+      "inputsNoLabel": 0,
+      "tinyTargets": 1,
+      "h1": "Form 3 Geography Learning Programme"
+    },
+    "narrow:/my-rewards": {
+      "scrollW": 305,
+      "innerW": 320,
+      "overflow": false,
+      "brokenImgs": 0,
+      "imgsNoAlt": 0,
+      "inputsNoLabel": 0,
+      "tinyTargets": 1,
+      "h1": "My rewards"
+    },
+    "narrow:/downloads": {
+      "scrollW": 305,
+      "innerW": 320,
+      "overflow": false,
+      "brokenImgs": 0,
+      "imgsNoAlt": 0,
+      "inputsNoLabel": 0,
+      "tinyTargets": 0,
+      "h1": "My downloaded lessons"
+    },
+    "narrow:/sponsor": {
+      "scrollW": 320,
+      "innerW": 320,
+      "overflow": false,
+      "brokenImgs": 0,
+      "imgsNoAlt": 0,
+      "inputsNoLabel": 0,
+      "tinyTargets": 0,
+      "h1": "Sponsor sign-in"
+    },
+    "narrow:/become-a-sponsor": {
+      "scrollW": 305,
+      "innerW": 320,
+      "overflow": false,
+      "brokenImgs": 0,
+      "imgsNoAlt": 0,
+      "inputsNoLabel": 6,
+      "tinyTargets": 0,
+      "h1": "Become a Sponsor"
+    },
+    "narrow:/community-fund": {
+      "scrollW": 305,
+      "innerW": 320,
+      "overflow": false,
+      "brokenImgs": 0,
+      "imgsNoAlt": 0,
+      "inputsNoLabel": 1,
+      "tinyTargets": 0,
+      "h1": "EduReward Community Fund"
+    },
+    "narrow:/admin": {
+      "scrollW": 320,
+      "innerW": 320,
+      "overflow": false,
+      "brokenImgs": 0,
+      "imgsNoAlt": 0,
+      "inputsNoLabel": 0,
+      "tinyTargets": 0,
+      "h1": "Administrator sign-in"
+    },
+    "narrow:/sponsor/new": {
+      "scrollW": 320,
+      "innerW": 320,
+      "overflow": false,
+      "brokenImgs": 0,
+      "imgsNoAlt": 0,
+      "inputsNoLabel": 0,
+      "tinyTargets": 0,
+      "h1": ""
+    }
+  },
+  "consoleMsgs": [
+    {
+      "page": "http://localhost:4020/sponsor",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "page": "http://localhost:4020/sponsor",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "page": "http://localhost:4020/sponsor",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "page": "http://localhost:4020/sponsor",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "page": "http://localhost:4020/sponsor",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "page": "http://localhost:4020/sponsor",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "page": "http://localhost:4020/sponsor",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "page": "http://localhost:4020/sponsor",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "page": "http://localhost:4020/sponsor",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "page": "http://localhost:4020/downloads",
+      "text": "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "page": "http://localhost:4020/downloads",
+      "text": "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "page": "http://localhost:4020/downloads",
+      "text": "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "page": "http://localhost:4020/downloads",
+      "text": "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+    }
+  ],
+  "failedReqs": [
+    {
+      "page": "http://localhost:4020/sponsor",
+      "url": "http://localhost:4020/api/sponsor/spn_zimconnect_demo/dashboard",
+      "status": 401
+    },
+    {
+      "page": "http://localhost:4020/sponsor",
+      "url": "http://localhost:4020/api/provider/transactions",
+      "status": 401
+    },
+    {
+      "page": "http://localhost:4020/sponsor",
+      "url": "http://localhost:4020/api/sponsor/spn_zimconnect_demo/dashboard",
+      "status": 401
+    },
+    {
+      "page": "http://localhost:4020/sponsor",
+      "url": "http://localhost:4020/api/sponsor/spn_zimconnect_demo/dashboard",
+      "status": 401
+    },
+    {
+      "page": "http://localhost:4020/sponsor",
+      "url": "http://localhost:4020/api/provider/transactions",
+      "status": 401
+    },
+    {
+      "page": "http://localhost:4020/sponsor",
+      "url": "http://localhost:4020/api/sponsor/spn_zimconnect_demo/dashboard",
+      "status": 401
+    },
+    {
+      "page": "http://localhost:4020/sponsor",
+      "url": "http://localhost:4020/api/sponsor/spn_zimconnect_demo/dashboard",
+      "status": 401
+    },
+    {
+      "page": "http://localhost:4020/sponsor",
+      "url": "http://localhost:4020/api/provider/transactions",
+      "status": 401
+    },
+    {
+      "page": "http://localhost:4020/sponsor",
+      "url": "http://localhost:4020/api/sponsor/spn_zimconnect_demo/dashboard",
+      "status": 401
+    }
+  ]
+}

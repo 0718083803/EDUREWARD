@@ -1,0 +1,18 @@
+{
+  "p1_publicContribution": {
+    "status": 201,
+    "state": "PENDING",
+    "pass": true
+  },
+  "p4_csv": {
+    "status": 200,
+    "contentType": "text/csv; charset=utf-8",
+    "pass": true
+  },
+  "p2_budgetLoop": {
+    "purchase": 404,
+    "budgetBefore": 10000,
+    "budgetAfter": 10000,
+    "pass": false
+  }
+}

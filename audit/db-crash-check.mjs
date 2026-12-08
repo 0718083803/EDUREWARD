@@ -1,0 +1,10 @@
+import { DatabaseSync } from 'node:sqlite';
+const db = new DatabaseSync(process.env.TEMP + '/caimex/fresh.db', { readOnly: true });
+const tx = db.prepare("SELECT id, status, amount_mb, idempotency_key, last_error, updated_at FROM reward_transactions WHERE id = 'tx_ee365901e31c4b83'").get();
+console.log('TX:', JSON.stringify(tx, null, 1));
+const events = db.prepare("SELECT event_type, amount_mb, note, created_at FROM ledger_events WHERE transaction_id = 'tx_ee365901e31c4b83' ORDER BY created_at").all();
+console.log('LEDGER EVENTS:');
+for (const e of events) console.log('  ', e.event_type, e.amount_mb + 'MB', '|', (e.note || '').slice(0, 95));
+const prov = db.prepare("SELECT status, mode, failure_reason FROM provider_transactions WHERE request_key = 'idem_4120ac49d6d54937'").all();
+console.log('PROVIDER SAYS:', JSON.stringify(prov));
+db.close();

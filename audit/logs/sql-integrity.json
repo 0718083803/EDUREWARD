@@ -1,0 +1,92 @@
+[
+  {
+    "id": "API-SUITE-DB-ORPHANS",
+    "check": "Foreign-key orphans across the four core relationships",
+    "result": "PASS",
+    "detail": "reward_transactionsâ†’learners=0, reward_transactionsâ†’campaigns=0, ledger_eventsâ†’reward_transactions=0, provider_transactionsâ†’reward_transactions (by idempotency key)=0"
+  },
+  {
+    "id": "API-SUITE-DB-DUP-RESERVE",
+    "check": "At most one RESERVE event per transaction",
+    "result": "PASS",
+    "detail": "0 violations"
+  },
+  {
+    "id": "API-SUITE-DB-DUP-IDEM",
+    "check": "Idempotency keys unique per transaction",
+    "result": "PASS",
+    "detail": "0 violations"
+  },
+  {
+    "id": "API-SUITE-DB-BUDGET",
+    "check": "Ledger-derived balances match transaction table; no negative available budget",
+    "result": "PASS",
+    "detail": "cmp_form3_maths_demo: budget=10000 reservedActive=50 (tx says 50, match) issued=200 available=9750 ; cmp_form3_science_demo: budget=10000 reservedActive=0 (tx says 0, match) issued=50 available=9950 ; cmp_form3_geography_demo: budget=7500 reservedActive=0 (tx says 0, match) issued=50 available=7450"
+  },
+  {
+    "id": "API-SUITE-DB-COMMUNITY",
+    "check": "Community ledger arithmetic (confirmed/allocated/spent non-negative, reversals signed)",
+    "result": "PASS",
+    "detail": "confirmed=2000c allocatedActive=1300c spent=0c"
+  },
+  {
+    "id": "API-SUITE-DB-COMMUNITY-2",
+    "check": "Allocation rows present and tied to campaigns",
+    "result": "PASS",
+    "detail": "2 campaigns with allocations"
+  },
+  {
+    "id": "API-SUITE-DB-SCHEMA",
+    "check": "Tables=23, indexes=14, triggers=6",
+    "result": "INFO",
+    "detail": "triggers: reward_capacity_guard, reward_budget_guard, ledger_events_no_update, ledger_events_no_delete, community_ledger_no_update, community_ledger_no_delete; migrations: expanded_v1,expanded_seed_v1"
+  },
+  {
+    "id": "UI-SESSION-DB-ORPHANS",
+    "check": "Foreign-key orphans across the four core relationships",
+    "result": "PASS",
+    "detail": "reward_transactionsâ†’learners=0, reward_transactionsâ†’campaigns=0, ledger_eventsâ†’reward_transactions=0, provider_transactionsâ†’reward_transactions (by idempotency key)=0"
+  },
+  {
+    "id": "UI-SESSION-DB-DUP-RESERVE",
+    "check": "At most one RESERVE event per transaction",
+    "result": "PASS",
+    "detail": "0 violations"
+  },
+  {
+    "id": "UI-SESSION-DB-DUP-IDEM",
+    "check": "Idempotency keys unique per transaction",
+    "result": "PASS",
+    "detail": "0 violations"
+  },
+  {
+    "id": "UI-SESSION-DB-BUDGET",
+    "check": "Ledger-derived balances match transaction table; no negative available budget",
+    "result": "PASS",
+    "detail": "cmp_form3_maths_demo: budget=10000 reservedActive=50 (tx says 50, match) issued=200 available=9750 ; cmp_form3_science_demo: budget=10000 reservedActive=0 (tx says 0, match) issued=150 available=9850 ; cmp_form3_geography_demo: budget=7500 reservedActive=0 (tx says 0, match) issued=50 available=7450 ; cmp_1431d2ffa49d4f69: budget=100 reservedActive=0 (tx says 0, match) issued=100 available=0 ; cmp_5adecf4b3ce74395: budget=50 reservedActive=0 (tx says 0, match) issued=50 available=0 ; cmp_79ff5fd9893d410b: budget=50 reservedActive=0 (tx says 0, match) issued=50 available=0"
+  },
+  {
+    "id": "UI-SESSION-DB-COMMUNITY",
+    "check": "Community ledger arithmetic (confirmed/allocated/spent non-negative, reversals signed)",
+    "result": "PASS",
+    "detail": "confirmed=4000c allocatedActive=3300c spent=2000c"
+  },
+  {
+    "id": "UI-SESSION-DB-COMMUNITY-2",
+    "check": "Allocation rows present and tied to campaigns",
+    "result": "PASS",
+    "detail": "2 campaigns with allocations"
+  },
+  {
+    "id": "UI-SESSION-DB-SCHEMA",
+    "check": "Tables=23, indexes=14, triggers=6",
+    "result": "INFO",
+    "detail": "triggers: reward_capacity_guard, reward_budget_guard, ledger_events_no_update, ledger_events_no_delete, community_ledger_no_update, community_ledger_no_delete; migrations: expanded_v1,expanded_seed_v1"
+  },
+  {
+    "id": "CONSTRAINTS",
+    "check": "CHECK constraints, UNIQUE phone, append-only ledger triggers",
+    "result": "PASS",
+    "detail": "negative budget rejected: CHECK constraint failed: budget_mb >= 0 | threshold>100 rejected: CHECK constraint failed: pass_threshold BETWEEN 1 AND 100 | duplicate phone rejected: UNIQUE constraint failed: learners.phone | ledger UPDATE blocked by trigger: ledger_events is append-only | ledger DELETE blocked by trigger: ledger_events is append-only"
+  }
+]

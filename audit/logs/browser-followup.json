@@ -1,0 +1,140 @@
+{
+  "results": [
+    {
+      "id": "UI-sign-in-seeded-learner",
+      "feature": "Click: sign-in-seeded-learner",
+      "result": "DONE",
+      "actual": "Continue",
+      "severity": null,
+      "evidence": null
+    },
+    {
+      "id": "UI-claim-reward",
+      "feature": "Click: claim-reward",
+      "result": "NOT FOUND",
+      "actual": "no element matching /claim/i",
+      "severity": "Medium",
+      "evidence": null
+    },
+    {
+      "id": "UI-J1",
+      "feature": "Learner claims 50MB via UI (seeded eligible learner)",
+      "result": "PASS",
+      "actual": "EduReward LEARN. PROVE. UNLOCK. Campaigns My rewards Downloads Sponsor dashboard Become a Sponsor Community Fund Admin Language English Shona Ndebele Simulated provider Learner sig",
+      "severity": null,
+      "evidence": null
+    },
+    {
+      "id": "UI-J2",
+      "feature": "My Rewards contents",
+      "result": "PARTIAL",
+      "actual": "EduReward LEARN. PROVE. UNLOCK. Campaigns My rewards Downloads Sponsor dashboard Become a Sponsor Community Fund Admin Language English Shona Ndebele Simulated provider Learner sign-in  LEARNER PORTAL",
+      "severity": "Low",
+      "evidence": null
+    },
+    {
+      "id": "UI-download-lesson-button",
+      "feature": "Click: download-lesson-button",
+      "result": "DONE",
+      "actual": "Downloads",
+      "severity": null,
+      "evidence": null
+    },
+    {
+      "id": "UI-D1",
+      "feature": "Downloads list after download",
+      "result": "FAIL",
+      "actual": "EduReward LEARN. PROVE. UNLOCK. Campaigns My rewards Downloads Sponsor dashboard Become a Sponsor Community Fund Admin Language English Shona Ndebele Simulated provider Learner sign-in  AVAILABLE WITH",
+      "severity": "High",
+      "evidence": null
+    },
+    {
+      "id": "UI-open-downloaded-lesson",
+      "feature": "Click: open-downloaded-lesson",
+      "result": "DONE",
+      "actual": "Browse campaigns",
+      "severity": null,
+      "evidence": null
+    },
+    {
+      "id": "UI-D2",
+      "feature": "Downloaded lesson CONTENT readable while offline",
+      "result": "FAIL",
+      "actual": "EduReward LEARN. PROVE. UNLOCK. Campaigns My rewards Downloads Sponsor dashboard Become a Sponsor Community Fund Admin Language English Shona Ndebele Simulated provider Learner sign-in Sponsored learning, verified Protot",
+      "severity": "High",
+      "evidence": "screenshot fup-d2-reading-offline"
+    },
+    {
+      "id": "UI-sponsor-sign-in",
+      "feature": "Click: sponsor-sign-in",
+      "result": "DONE",
+      "actual": "Sign in",
+      "severity": null,
+      "evidence": null
+    },
+    {
+      "id": "UI-S1",
+      "feature": "Sponsor dashboard renders after sign-in",
+      "result": "PASS",
+      "actual": "EduReward LEARN. PROVE. UNLOCK. Campaigns My rewards Downloads Sponsor dashboard Become a Sponsor Community Fund Admin Language English Shona Ndebele Simulated provider Learner sig",
+      "severity": null,
+      "evidence": null
+    },
+    {
+      "id": "UI-S2",
+      "feature": "Dashboard charts render (SVG present)",
+      "result": "PASS",
+      "actual": "{\"svg\":8,\"recharts\":0}",
+      "severity": null,
+      "evidence": null
+    },
+    {
+      "id": "UI-S3",
+      "feature": "Sponsor dashboard mobile: no horizontal overflow",
+      "result": "PASS",
+      "actual": "overflow=false",
+      "severity": null,
+      "evidence": null
+    },
+    {
+      "id": "UI-submit-empty-sponsor-form",
+      "feature": "Click: submit-empty-sponsor-form",
+      "result": "DONE",
+      "actual": "Submit application",
+      "severity": null,
+      "evidence": null
+    },
+    {
+      "id": "UI-A1",
+      "feature": "Sponsor form validation",
+      "result": "PARTIAL",
+      "actual": "EduReward LEARN. PROVE. UNLOCK. Campaigns My rewards Downloads Sponsor dashboard Become a Sponsor Community Fund Admin Language English Shona Ndebele Simulated provider Learner sign-in Become a Sponso",
+      "severity": "Medium",
+      "evidence": null
+    },
+    {
+      "id": "UI-C1",
+      "feature": "Community Fund page renders with contribution flow",
+      "result": "PASS",
+      "actual": "EduReward LEARN. PROVE. UNLOCK. Campaigns My rewards Downloads Sponsor dashboard Become a Sponsor Community Fund Admin Language English Shona Ndebele Simulated provider Learner sig",
+      "severity": null,
+      "evidence": null
+    },
+    {
+      "id": "UI-C2",
+      "feature": "Simulated payment clearly labelled to contributors",
+      "result": "PASS",
+      "actual": "SIMULATED wording present",
+      "severity": null,
+      "evidence": null
+    },
+    {
+      "id": "J-payload",
+      "feature": "Initial page weight (HTML + JS + CSS, uncached)",
+      "result": "MEASURED",
+      "actual": "809 KB across 2 asset(s)",
+      "severity": null,
+      "evidence": null
+    }
+  ]
+}

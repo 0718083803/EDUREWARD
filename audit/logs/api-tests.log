@@ -1,0 +1,246 @@
+[PASS] A-01 â€” Health endpoint reports engine config
+    expected: ok:true with engine + features
+    actual:   ok:true with engine + features
+[PASS] A-02-multiSubject â€” Feature flag multiSubject advertised and endpoint exists
+    expected: true
+    actual:   true
+[PASS] A-02-communityFund â€” Feature flag communityFund advertised and endpoint exists
+    expected: true
+    actual:   true
+[PASS] A-02-sponsorApplications â€” Feature flag sponsorApplications advertised and endpoint exists
+    expected: true
+    actual:   true
+[PASS] A-03 â€” Languages advertised en/sn/nd
+    expected: ["en","sn","nd"]
+    actual:   ["en","sn","nd"]
+[PASS] A-04 â€” Three subject campaigns listed publicly
+    expected: 3 campaigns
+    actual:   3 campaigns
+[PASS] A-05 â€” Subjects are distinct (Maths/Science/Geography)
+    expected: Mathematics|Combined Science|Geography
+    actual:   Mathematics|Combined Science|Geography
+[PASS] C-01 â€” Invalid phone rejected
+    expected: 400 INVALID_PHONE
+    actual:   400 INVALID_PHONE
+[PASS] C-02 â€” Too-short name rejected
+    expected: 400
+    actual:   400
+[PASS] C-03 â€” Learner sign-up creates session
+    expected: learner id returned
+    actual:   learner id returned
+[PASS] C-04 â€” Learner can read own profile
+    expected: 200 own id
+    actual:   200 own id
+[PASS] C-05 â€” Learner cannot read another learner profile
+    expected: 403
+    actual:   403
+[PASS] C-06 â€” Unauthenticated learner read rejected
+    expected: 401
+    actual:   401
+[PASS] C-07 â€” POST blocked before lesson completion
+    expected: 403 LESSON_REQUIRED
+    actual:   403 LESSON_REQUIRED
+[PASS] C-08 â€” POST blocked before PRE completion
+    expected: 403 PRE_REQUIRED
+    actual:   403 PRE_REQUIRED
+[PASS] C-09 â€” Assessment payload exposes no answer key
+    expected: no correctIndex/explanation
+    actual:   no correctIndex/explanation
+[PASS] C-10 â€” PRE submission scored server-side
+    expected: attempt recorded
+    actual:   attempt recorded
+[PASS] C-11 â€” Session single-use enforced
+    expected: 409 SESSION_USED
+    actual:   409 SESSION_USED
+[PASS] C-12 â€” Client-supplied score ignored (session already used)
+    expected: 409
+    actual:   409
+[PASS] C-13 â€” Full learner journey: lessonâ†’PREâ†’POST pass (Combined Science)
+    expected: passed:true + reward issued
+    actual:   passed:true + reward issued
+[PASS] C-14 â€” Duplicate claim returns same transaction, no new reward
+    expected: same id tx_2fce9f1bd79d49e1
+    actual:   same id tx_2fce9f1bd79d49e1
+[PASS] C-15 â€” 6 parallel duplicate claims â†’ 1 transaction
+    expected: 1 unique id
+    actual:   1 unique id
+[PASS] C-16 â€” Exactly one RESERVE event after parallel claims
+    expected: 1
+    actual:   1
+[PASS] C-17 â€” Claim for another learner rejected
+    expected: 403 LEARNER_SESSION_MISMATCH
+    actual:   403 LEARNER_SESSION_MISMATCH
+[PASS] C-18 â€” Amount tampering ignored (campaign reward_mb used)
+    expected: 50MB
+    actual:   50MB
+[PASS] C-19 â€” My Rewards lists the transaction (persisted)
+    expected: listed
+    actual:   listed
+[PASS] C-20 â€” Failing learner gets no reward
+    expected: passed:false, no reward
+    actual:   passed:false, no reward
+[PASS] C-21 â€” Geography journey passes and issues
+    expected: passed + reward
+    actual:   passed + reward
+[PASS] S-01 â€” Wrong sponsor access code rejected
+    expected: 401
+    actual:   401
+[PASS] S-02 â€” Cross-origin login rejected (CSRF origin check)
+    expected: 403 CSRF_ORIGIN_REJECTED
+    actual:   403 CSRF_ORIGIN_REJECTED
+[PASS] S-03 â€” Sponsor login with demo credentials
+    expected: 200
+    actual:   200
+[PASS] S-04 â€” Session cookie flags HttpOnly + SameSite=Lax
+    expected: HttpOnly; SameSite=Lax
+    actual:   HttpOnly; SameSite=Lax
+[PASS] S-05 â€” Secure flag absent documented (http localhost)
+    expected: documented
+    actual:   documented
+[PASS] S-06 â€” Sponsor dashboard for own sponsor
+    expected: 200 + campaigns
+    actual:   200 + campaigns
+[PASS] S-07 â€” Sponsor cannot read another sponsor dashboard
+    expected: 403
+    actual:   403
+[PASS] S-08 â€” Sponsor blocked from admin routes
+    expected: 403
+    actual:   403
+[PASS] S-09 â€” Sponsor creates campaign
+    expected: 201 + id
+    actual:   201 + id
+[PASS] S-10 â€” Invalid subject rejected
+    expected: 400
+    actual:   400
+[PASS] S-11 â€” Learner cannot create campaigns
+    expected: 403/401
+    actual:   403/401
+[FAIL] S-12 â€” CSV report
+    expected: 200 csv
+    actual:   500
+[FAIL] F-01 â€” Contribution creation
+    expected: 201 PENDING
+    actual:   401 {"error":{"code":"AUTH_REQUIRED","message":"Sign in as an administrator."}}
+[FAIL] F-02 â€” Simulated payment labelling
+    expected: label present
+    actual:   missing
+[PASS] F-03 â€” Pending contribution does NOT increase available funds
+    expected: unchanged
+    actual:   unchanged
+[FAIL] F-04 â€” Amount validation
+    expected: all 400
+    actual:   401,401,401,401,401
+[FAIL] F-05 â€” Contribution confirm
+    expected: 200
+    actual:   401
+[FAIL] F-06 â€” Available funds math
+    expected: +1000c
+    actual:   0 â†’ undefined
+[FAIL] F-07 â€” Duplicate confirm
+    expected: duplicate:true
+    actual:   {"error":{"code":"AUTH_REQUIRED","message":"Sign in as an administrator."}}
+[PARTIAL] F-08 â€” Anonymous contribution
+    expected: anonymous flag
+    actual:   {"error":{"code":"AUTH_REQUIRED","message":"Sign in as an administrator."}}
+[FAIL] F-09 â€” Fail contribution
+    expected: 200
+    actual:   401
+[FAIL] F-10 â€” Duplicate submission
+    expected: same id
+    actual:   undefined vs undefined
+[PASS] F-00 â€” Community contribution does not require admin
+    expected: 401
+    actual:   401
+[CONFIRMED-DEFECT] R-04 â€” Sponsor blocked from /demo/* (dashboard Reconciliation + Reset buttons break)
+    expected: 200 for sponsor role
+    actual:   403 ADMIN_REQUIRED
+[PASS] F-11 â€” Allocation cannot exceed confirmed funds
+    expected: 409 INSUFFICIENT_CONFIRMED_FUNDS
+    actual:   409 INSUFFICIENT_CONFIRMED_FUNDS
+[FAIL] F-12 â€” Unauthorised reversal
+    expected: 403
+    actual:   401
+[PASS] F-13 â€” Admin records verified provider price
+    expected: 201
+    actual:   201
+[FAIL] F-14 â€” Allocation
+    expected: 201
+    actual:   409 {"error":{"code":"INSUFFICIENT_CONFIRMED_FUNDS","message":"Allocation cannot exceed available confirmed funds."}}
+[FAIL] F-15 â€” Data purchase
+    expected: 201
+    actual:   404 {"error":{"code":"ALLOCATION_NOT_FOUND","message":"Allocation not found."}}
+[CONFIRMED-DEFECT] F-16 â€” Community purchase does NOT increase campaign reward budget
+    expected: budget increases by purchased MB
+    actual:   budget unchanged: 10000 â†’ 10000
+[PASS] G-01 â€” TIMEOUT_AFTER â†’ RECONCILIATION â†’ ISSUED without re-send
+    expected: ISSUED
+    actual:   ISSUED
+[PASS] G-02 â€” Exactly one ISSUE_ATTEMPT (no double delivery)
+    expected: 1
+    actual:   1
+[PASS] G-03 â€” TIMEOUT_BEFORE retains budget in RETRY/RECONCILIATION
+    expected: RETRY/RECONCILIATION
+    actual:   RETRY/RECONCILIATION
+[PASS] G-04 â€” Retry reuses idempotency key and issues once
+    expected: ISSUED
+    actual:   ISSUED
+[PASS] G-05 â€” HARD_REJECT â†’ TERMINAL_FAILURE with budget release
+    expected: TERMINAL_FAILURE
+    actual:   TERMINAL_FAILURE
+[PASS] G-06 â€” One provider row per logical transaction
+    expected: 1
+    actual:   1
+[PASS] B-01 â€” Capacity guard blocks third claim
+    expected: CAPACITY_EXHAUSTED
+    actual:   CAPACITY_EXHAUSTED
+[PASS] B-02 â€” Budget exhausted after single reward
+    expected: BUDGET_EXHAUSTED for 2nd
+    actual:   BUDGET_EXHAUSTED for 2nd
+[PASS] B-03 â€” Concurrent claims: exactly one winner
+    expected: 1 ISSUED, others 409
+    actual:   1 ISSUED, others 409
+[PASS] H-01 â€” Malformed JSON â†’ 400
+    expected: 400
+    actual:   400
+[PASS] H-02 â€” SQL payload stored as inert text (parameterised queries)
+    expected: 200, no error
+    actual:   200, no error
+[PASS] H-03 â€” XSS payload stored as text (React escapes; no innerHTML sinks)
+    expected: 200 stored as text
+    actual:   200 stored as text
+[PASS] H-04 â€” Excessively long input rejected
+    expected: 400
+    actual:   400
+[FAIL] H-05 â€” 404 handling
+    expected: 404
+    actual:   401
+[FAIL] H-06 â€” Method handling
+    expected: 404
+    actual:   401
+[PASS] H-07 â€” Demo reset blocked for learners
+    expected: 401/403
+    actual:   401/403
+[PASS] H-08 â€” Admin audit requires session
+    expected: 401
+    actual:   401
+[PASS] H-09 â€” Path traversal on static files blocked
+    expected: no source leak
+    actual:   no source leak
+[PASS] H-10 â€” Contribution lookup gated
+    expected: 401
+    actual:   401
+[PASS] H-11 â€” Rate limiter engages under load
+    expected: 429 within 130 requests
+    actual:   429 within 130 requests
+[PASS] H-12 â€” Rate limit window recovers or stays limited (documented behaviour)
+    expected: observed
+    actual:   observed
+[FAIL] R-01 â€” Demo reset
+    expected: 200
+    actual:   403 {"error":{"code":"ADMIN_REQUIRED","message":"Administrator access required."}}
+[FAIL] R-02 â€” Reset completeness
+    expected: 3
+    actual:   6
+[CONFIRMED-DEFECT] R-03 â€” Demo reset scope
+    expected: resets ONLY demo data
+    actual:   resetDb() rebuilds EVERY table (verified in db.js:102) â€” would destroy real sponsor applications

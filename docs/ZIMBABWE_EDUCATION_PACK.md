@@ -1,121 +1,152 @@
 # Zimbabwe Education Pack — EduReward
 
 **Phase 1 deliverable** · 8 December 2026
-**Scope:** make the educational experience genuinely Zimbabwe-centric — authentic contexts, honest curriculum labelling, three-language coverage — without touching the reward engine, accounts, or existing content.
+**Scope:** make the existing educational experience genuinely Zimbabwe-centric while preserving the reward engine, accounts, campaign architecture, scoring and database records.
 
 ---
 
 ## 1. Principles applied
 
-1. **Concept first, context second.** Every new item teaches the same syllabus concept as before (linear equations; cell biology; weather & climate) with a Zimbabwean scenario wrapped around it.
-2. **Topic coherence beats keyword matching.** The Science campaign's topic is *cell biology* and Geography's is *weather & climate*, so new items stay inside those topics. Suggested future topics (solar energy, water purification as standalone lessons) are listed in §7 rather than forcing foreign questions into a cells assessment.
-3. **Honest labelling.** No invented ZIMSEC codes. English is the authoring language; Shona/Ndebele are structured drafts marked `DRAFT_REQUIRES_HUMAN_REVIEW` (the app already surfaces this notice to learners).
-4. **Additive only.** No existing question, lesson or record was modified or deleted. Question banks are generated at runtime, so new items reach every assessment **without a database migration**.
+1. **Concept first, context second.** New content teaches the same topic as before (linear equations; cell biology; weather and climate) through Zimbabwean farming, market, household, water and energy contexts.
+2. **Topic coherence.** The Combined Science campaign remains cell biology and Geography remains weather/climate, so new items stay within the advertised topic rather than becoming a mixed-subject quiz.
+3. **Honest curriculum labelling.** No ZIMSEC syllabus code, paper reference or official objective list is claimed. Lesson metadata says “topic-level mapping only” and “proposed supplementary activity; teacher review pending”.
+4. **Honest localisation.** English is the authoring language. Shona and Ndebele are structured drafts marked `DRAFT_REQUIRES_HUMAN_REVIEW`; the learner sees a draft-translation notice. No native-speaker or professional validation is claimed.
+5. **Additive change.** Existing learners, progress, attempts, reward transactions, sponsors and community-fund records are preserved. Content reach is handled by a versioned, idempotent data migration for seeded demo campaigns.
 
 ---
 
-## 2. What was added
+## 2. What changed
 
-| Subject | File | Added | Now in pool |
-|---|---|---|---|
-| Mathematics | `server/content/questionBank.js` | 4 parameterised template families | 9 → **13 families** |
-| Combined Science | `server/content/scienceQuestions.js` | 4 questions | 12 → **16 questions** |
-| Geography | `server/content/geographyQuestions.js` | 4 questions | 12 → **16 questions** |
-| Learner UI | `src/pages/LearnerHome.tsx` + `src/i18n/translations.ts` | 1 welcome strip, translated | — |
+| Area | File | Change |
+|---|---|---|
+| Lesson content | `server/content/curriculum.js` | Existing three lessons extended in en/sn/nd with Zimbabwe examples, connections and local data. Original sections were retained. |
+| Curriculum metadata | `server/content/curriculum.js` | Topic-level references and “proposed supplementary activity” notes for all three campaigns. No syllabus codes. |
+| Campaign descriptions | `server/content/curriculum.js` | en/sn/nd descriptions now name local contexts and state that teacher review is pending. |
+| Lesson illustrations | `public/lesson-assets/` | Three original SVG diagrams: balance model, plant/animal cell comparison, Zimbabwe altitude/relief-rainfall schematic. No stock photographs. |
+| Maths question bank | `server/content/questionBank.js` | 4 new parameterised Zimbabwe context families; 12 → 16 families. Existing families untouched. |
+| Science question bank | `server/content/scienceQuestions.js` | 6 new Zimbabwe-context cell-biology items; 12 → 18 questions. Existing questions untouched. |
+| Geography question bank | `server/content/geographyQuestions.js` | 7 new Zimbabwe-context weather/climate/water items; 12 → 19 questions. Existing questions untouched. |
+| Learner welcome | `src/pages/LearnerHome.tsx` | “Made for Zimbabwe” panel with subject chips and honest review wording; hero description now uses the selected language. |
+| Draft-translation disclosure | `src/pages/LessonPage.tsx` | A visible draft notice appears for Shona/Ndebele lessons; a curriculum-review note appears while alignment is pending. |
+| Existing database upgrade | `server/database/zimbabwePack.js` | Versioned migration `zimbabwe_education_pack_v1` refreshes only the three seeded demo campaigns/lessons and records itself in `schema_migrations`. |
+| Tests | `tests/zimbabwe-content.test.js`, `tests/zimbabwe-migration.test.js` | Pool integrity, language coverage, local context, generated-maths consistency, migration refresh and record preservation. |
 
-Maths assessments draw 10 questions from the 13 families; PRE draws 6; Science/Geography assessments sample 6–10 of 16 — so Zimbabwe-context items now appear regularly in every learner's flow.
+### 2.1 Mathematics lesson additions
+
+The existing lesson (golden rule, step-by-step method, Examples 1–4) is retained. Added:
+
+- Worked example: **1,250 kg maize harvest**, 150 kg kept for the household, packed into 50 kg bags → `50b + 150 = 1250`, `b = 22`.
+- Worked example: **tomato crates at a market** with transport cost → `8x − 12 = 92`, `x = 13`.
+- A note that prepaid electricity units, water-tank levels and commuter fares use the same method; prices in examples are illustrative and assessment questions supply their own values.
+- An original balance-scale diagram (`linear-equations-balance.svg`) tied to `4x + 7 = 31`.
+
+The 4 new assessment families use Mazowe maize bags, kombu fares, Gweru rainfall records and a Bulawayo school trip. All generate fresh numbers and full worked explanations.
+
+### 2.2 Combined Science lesson additions
+
+The existing cell-structure lesson is retained. Added a “Zimbabwe connections: maize, water and energy” section covering:
+
+- Chloroplasts in maize leaves and root-hair cells absorbing water/minerals.
+- Why untreated well/borehole water is boiled (and why cloudy water should be filtered first).
+- The difference between a solar panel (light → electrical energy) and a chloroplast (light → chemical energy in food).
+
+Added assessment items: maize-leaf chloroplast, yeast in bread, boiling well water, malaria/Plasmodium, root-hair surface area and solar-panel energy conversion. The plant/animal cell diagram is an original labelled SVG.
+
+### 2.3 Geography lesson additions
+
+The existing weather/climate lesson is retained. Added “Zimbabwe: rainfall, rivers and farming” covering:
+
+- Main rainy season (November–March), uneven rainfall and the Eastern Highlands/Central Highveld/Lowveld contrast.
+- Relief rainfall: moist easterly air rises, cools, condenses and falls as rain; leeward areas are drier.
+- The Zambezi (northern border, Victoria Falls, Kariba hydroelectricity), Limpopo, Save, irrigation and drought risk.
+- A crop-choice example: maize in wetter areas; sorghum/millet and irrigation in drier Lowveld areas; forecasts reduce but do not remove risk.
+
+Added assessment items: Masvingo seasonal-forecast response, southern-hemisphere seasons, Zambezi course, year-to-year rainfall variability, relief rainfall, Lake Kariba/Zambezi and Lowveld irrigation.
 
 ---
 
 ## 3. Content and curriculum mapping
 
-**Mathematics — topic: linear equations (`ax + b = c`)**
+No official ZIMSEC syllabus document was present in the repository, so **no code-level alignment is asserted**. The mappings below are topic-level and must be checked by a Zimbabwean subject teacher.
 
-| New family | Zimbabwe context | Concept (unchanged) | Mapping status |
+| Subject / campaign | Topic | New content focus | Mapping status |
 |---|---|---|---|
-| `maize bags` | Farmer near Mazowe packs a harvest into 50 kg bags; leftover kg | `50x + r = H` — forming and solving a linear equation from a word problem | Proposed supplementary activity; maps to algebra/word-problems objectives. Not syllabus-code verified. |
-| `kombu fares` | Kombu conductor's takings after setting aside fuel money | `2x + b = F` | Proposed supplementary activity |
-| `rainfall records` | Weather station near Gweru; monthly mm + one unusual shower | `rx + d = T` | Proposed supplementary activity |
-| `school trip` | Bulawayo school collecting $3 per learner with a bus-hire reserve | `3x + b = S` | Proposed supplementary activity |
+| Mathematics (`cmp_form3_maths_demo`) | Linear equations | Forming and solving `ax + b = c`; harvest, market, transport, rainfall, school-trip contexts | Proposed supplementary activity; introductory Form 3 algebra topic fit. Syllabus wording/codes unverified. |
+| Combined Science (`cmp_form3_science_demo`) | Cells as the basic unit of life | Chloroplasts/photosynthesis, root-hair absorption, micro-organisms and water safety, solar vs chloroplast energy conversion | Proposed supplementary activity; introductory cell-biology fit. Practical requirements unverified. |
+| Geography (`cmp_form3_geography_demo`) | Weather and climate | Rainfall seasonality and variability, relief rainfall/Eastern Highlands, rivers/Kariba, drought and crop choice, irrigation | Proposed supplementary activity; introductory weather/climate and water-resource fit. Map detail and local terminology need teacher review. |
 
-Each family generates fresh numbers every attempt, has four options with deduplicated distractors, and an explanation that shows the full working (`50x + 30 = 1,230; 50x = 1,200; x = 24`).
-
-**Combined Science — topic: cell biology**
-
-| New item (id) | Zimbabwe context | Concept | Mapping status |
-|---|---|---|---|
-| `sci_maize_chloroplast` | Green maize leaf | Chloroplast = site of photosynthesis | Proposed supplementary |
-| `sci_bread_yeast` | Bread baking | Yeast is a single-celled fungus; CO₂ makes dough rise | Proposed supplementary |
-| `sci_boiling_well_water` | Well/borehole water safety | Heat kills harmful micro-organisms (filter first, then boil) | Proposed supplementary |
-| `sci_malaria_single_cell` | Malaria in the rainy season | Plasmodium is a single-celled parasite spread by female *Anopheles* mosquitoes | Proposed supplementary |
-
-**Geography — topic: weather, climate and water resources**
-
-| New item (id) | Zimbabwe context | Concept | Mapping status |
-|---|---|---|---|
-| `geo_drought_response` | Farmer in Masvingo hears a below-normal rainfall forecast | Adapting farm decisions to a seasonal forecast | Proposed supplementary |
-| `geo_southern_summer` | Warm, wet Decembers vs cool, dry Junes | Earth's tilt drives the seasons (southern hemisphere) | Proposed supplementary |
-| `geo_zambezi_route` | Victoria Falls, Kariba | Course of the Zambezi → Indian Ocean | Proposed supplementary |
-| `geo_rainfall_variability` | Year-to-year rainfall swings | An average hides variability; use seasonal forecasts | Proposed supplementary |
-
-**Facts used** (all verifiable, general knowledge): Mazowe/Masvingo/Gweru/Bulawayo as places; the Zambezi forms Zimbabwe's northern border and feeds Victoria Falls, is dammed at Kariba, and reaches the Indian Ocean through Mozambique; Zimbabwe is in the southern hemisphere; maize is the staple crop. **No syllabus codes, paper references or official objective lists were invented.**
+**Facts used:** Mazowe, Masvingo, Gweru, Bulawayo, Harare, Chiredzi and the Eastern Highlands are real places; the Zambezi forms Zimbabwe’s northern border and is dammed at Kariba; the Limpopo and Save are real rivers; Zimbabwe lies in the southern hemisphere; maize is a staple crop and sorghum/millet are drought-tolerant options. Approximate altitude bands in the schematic are labelled “approx.” and the diagram is marked “SCHEMATIC, NOT TO SCALE”. No textbook passages were copied.
 
 ---
 
 ## 4. Language coverage report
 
-| Layer | English | Shona | Ndebele | Review status |
+| Layer | English | Shona | Ndebele | Status |
 |---|---|---|---|---|
-| New maths templates (4) | ✔ authored | ✔ structured draft | ✔ structured draft | `DRAFT_REQUIRES_HUMAN_REVIEW` (inherited system label) |
-| New science questions (4) | ✔ authored | ✔ structured draft | ✔ structured draft | draft |
-| New geography questions (4) | ✔ authored | ✔ structured draft | ✔ structured draft | draft |
-| Welcome strip (`home.zwStrip`) | ✔ | ✔ | ✔ | draft |
-| Existing UI + lessons | ✔ | unchanged | unchanged | as before |
+| Campaign titles/descriptions | ✔ | ✔ | ✔ | sn/nd drafts; teacher review pending |
+| Lesson titles/objectives/content | ✔ | ✔ | ✔ | sn/nd drafts; draft notice shown in UI |
+| New maths families | ✔ | ✔ | ✔ | all three languages; draft |
+| New science items | ✔ | ✔ | ✔ | all three languages; draft |
+| New geography items | ✔ | ✔ | ✔ | all three languages; draft |
+| Welcome panel and draft notices | ✔ | ✔ | ✔ | UI strings present in all three |
+| Language preference | — | saved in `localStorage` | saved in `localStorage` | verified after reload |
 
 Notes:
-- All new items provide **all three languages** — there is no silent English fallback in the new content. Existing system fallbacks (`prompt[language] || prompt.en`) remain as a safety net.
-- Shona/Ndebele text keeps technical terms in brackets where local usage varies (e.g. "Chiloroplasti", "I-cell wall"), following the existing convention documented in `curriculum.js`.
-- **No translation is claimed to be professionally validated.** The app's existing draft-review notice (`LANGUAGE_REVIEW_NOTICE`) continues to tell learners this. Human review by Zimbabwean subject teachers remains an open gap (§7).
-- Layout safety: the Shona welcome strip and mobile home were checked at 390 px — no horizontal overflow.
+
+- No silent machine translation is presented as reviewed content. Non-English lessons show: “This lesson is a draft translation and has not been reviewed by a subject teacher. The English version is the reference if any wording is unclear.”
+- Review statuses remain `ENGLISH_DRAFT_REVIEW_PENDING`, `DRAFT_REQUIRES_HUMAN_REVIEW` and are returned by the API/offline manifest.
+- The Shona/Ndebele nav labels were shortened (for example “Mibairo”, “Dasibhoro”, “Nharaunda”) to reduce header wrapping from longer translations.
+- **No translation is claimed to be professionally validated.** Human review by Zimbabwean subject teachers remains an open gap.
 
 ---
 
-## 5. What was intentionally NOT done
+## 5. Database migration and preservation
 
-1. **No new lessons.** Adding a lesson (e.g. "Maize, markets and money") touches `curriculum.js`'s CAMPAIGN_LIST and lesson localisation seeding; it only appears in freshly seeded databases and needs its own review pass. Documented as the next step.
-2. **No solar/energy/soil questions** — they belong to future topics, not to a cells assessment. Topic coherence was preserved deliberately.
-3. **No changes to**: reward eligibility, scoring, gating, accounts, sponsors, community fund, database schema (zero migrations required — questions generate at runtime).
-4. **No country packs for other countries** — the pack structure (`content/curriculum.js` + per-subject banks + `subjectKey` routing in `generateQuestions`) is ready for a parallel country pack later, per the phase brief.
+`applyZimbabweEducationPack(db)` (in `server/database/zimbabwePack.js`) runs after seeding in both `createDb` and `resetDb`:
+
+1. If `schema_migrations.id = 'zimbabwe_education_pack_v1'` exists, it is a no-op.
+2. Otherwise it updates only campaigns/lessons whose ids are in the seeded `CAMPAIGN_LIST` **and** whose `campaigns.is_demo = 1`.
+3. It updates descriptive content and localisations; it does **not** change reward amount, capacity, budget, pass threshold, question counts, sponsor, status or ids.
+4. Learner rows, lesson completions, assessment sessions/attempts, reward transactions, ledger rows, sponsor accounts and community-fund rows are untouched.
+5. Sponsor-created campaigns keep their own template snapshot; no live sponsor campaign is rewritten.
+6. A migration test proves learner progress and an `ISSUED` reward transaction survive, the original Mathematics sections remain in the refreshed lesson, and a second run is idempotent.
+
+For a brand-new database, seeding already writes the current pack and the migration simply records the version.
 
 ---
 
 ## 6. Verification
 
+All checks below were executed on 8 December 2026 against this working tree.
+
 | Check | Result |
 |---|---|
-| Full unit suite (`node --test tests/`) | **53/53 pass** (45 pre-existing + 8 new content-integrity tests) |
-| New content-integrity tests (`tests/zimbabwe-content.test.js`) | 8/8 pass: unique ids; complete en/sn/nd prompt/options/explanation; correct answer present in every language's options; ZW contexts present; generated maths self-consistent (explanation justifies the correct option across 310 seeded draws); language rendering respected; topic fit preserved |
-| Baseline regression | 45/45 pre-existing tests still pass after content changes |
-| Build | `npm run build` succeeds (pre-existing chunk-size warning only) |
-| Live UI (headless browser) | Welcome strip renders in English and Shona (`zw-1-home-en.png`, `zw-2-home-sn.png`); no overflow in Shona or at 390 px (`zw-3-home-mobile.png`); a Geography assessment served a new Zimbabwe-context item live (`zw-5-geography-pre.png`) |
-| Live API | `/api/health` OK; assessments generated for all three subjects after the change |
-| Audit P0 fixes (carried over before this phase) | P0-1 public contribution 201 ✔ · P0-2 budget 10,000 → 11,000 MB after purchase ✔ · P0-3 crash → boot recovery ISSUED, no re-send ✔ · P0-4 CSV 200 ✔ (evidence: `audit/logs/p0-verification.json`, `p0-2-verification.json`) |
+| Existing + new unit/integration suite (`npm test`) | **55/55 pass** (45 pre-existing + 8 content-integrity + 2 migration tests) |
+| Frontend production build (`npm run build`) | **Pass**; only the pre-existing >500 kB chunk-size warning |
+| Browser journey, isolated server + temp DB (`audit/zimbabwe-pack/verify.mjs`) | **14/14 checks pass** |
+| All three subject lessons | Zimbabwe section found; lesson image loaded (`naturalWidth > 0`); no horizontal overflow at 1440 px |
+| Mobile 390 × 844 | All three lessons no horizontal overflow |
+| Mobile 320 × 568 | Mathematics lesson no horizontal overflow |
+| Language switching | Shona selection persists after reload; Shona lesson shows draft notice; Ndebele geography lesson shows draft notice and local context |
+| Expected auth guard | Unauthenticated sponsor dashboard requests returned 403; no learner-journey console/page errors |
+| Screenshots | `audit/zimbabwe-pack/screenshots/` (`01`–`06`) |
+| Evidence JSON | `audit/zimbabwe-pack/results.json` |
 
-**Sampling note:** with a 16-item pool sampling 6, a given assessment draws a new Zimbabwe-context science item with ≈88% probability. One recorded draw did not include one (`zw-4-science-pre.png`) — expected variance, not a defect; the unit tests prove the items generate and score.
+Browser checks cover content/layout/language. Server-side scoring, eligibility, duplicate-claim protection, budget/capacity limits, reconciliation, RBAC and community-fund accounting are covered by the existing 45 tests plus the audit evidence already in the repository; they were not re-implemented for this phase and the reward engine was not modified.
 
 ---
 
 ## 7. Remaining gaps / next steps
 
-1. **Human review** of all Shona/Ndebele question and lesson text by Zimbabwean subject teachers (the app labels it as draft; do not remove that label until reviewed).
-2. **New lesson(s)** per subject with Zimbabwean worked examples in the lesson body (requires CAMPAIGN_LIST + localisation seeding work).
-3. **Future topic campaigns**: Energy (solar home systems), Water & sanitation, Soil & agriculture — the structure supports adding a `subjectKey` + definition per topic.
-4. **Illustrations**: educational diagrams (maize bag packing, solar home system, rainfall map) would strengthen lessons; none added in this phase (no stock-photo substitutes were used, per brief).
-5. **Curriculum verification**: obtain the official ZIMSEC syllabus documents and replace "proposed supplementary" mappings with verified objective references.
-6. Chunk-size warning on build (JS bundle > 500 kB) — pre-existing; consider code-splitting later.
+1. **Human review** of all Shona/Ndebele lesson and question text by Zimbabwean subject teachers; remove no draft labels until then.
+2. **Official syllabus verification**: obtain current ZIMSEC documents and replace topic-level “proposed supplementary” notes with verified objective references. Do not invent codes in the meantime.
+3. **Deeper topics**: solar home systems, water purification and soil/agriculture are introduced as connections inside cells/geography lessons, not as standalone campaigns. Separate campaigns would need new topic definitions and review.
+4. **More illustrations** (maize bag packing, solar home system, river map) could strengthen the examples; only three diagrams were added.
+5. **Sponsor-created campaigns** use the content snapshot at creation time; they do not receive this pack automatically.
+6. **Build chunk size** remains above Vite’s warning threshold; pre-existing and unrelated to this phase.
 
 ---
 
 ## 8. Phase 2 safety statement
 
-Existing functionality is preserved: 45/45 pre-existing unit tests pass unchanged, the reward engine / ledger / auth / community systems were untouched by this phase (content files + one hero section + i18n keys only), the database schema needed **no migration**, and the audit's four P0 fixes are verified green. **The application is safe to proceed to Phase 2**, provided the P0 fixes are not reverted (see `EDUREWARD_FULL_APPLICATION_AUDIT.md` §M for the do-not-disturb list).
+The reward engine, scoring, eligibility rules, transaction/reconciliation flow, auth, sponsor scope and community-fund accounting were not modified. Existing records are preserved, the content migration is additive and idempotent, and all 55 tests plus the 14 browser checks pass. The application is safe to proceed to Phase 2, provided the draft-translation labels and “teacher review pending” wording remain until human review actually happens.

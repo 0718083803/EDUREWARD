@@ -1,0 +1,483 @@
+{
+  "/": [
+    {
+      "tag": "a",
+      "type": "",
+      "text": "EduRewardLearn. Prove. Unlock.",
+      "cls": "flex items-center gap-2.5",
+      "id": ""
+    },
+    {
+      "tag": "select",
+      "type": "select-one",
+      "text": "EnglishShonaNdebele",
+      "cls": "bg-transparent font-semibold outline-non",
+      "id": ""
+    },
+    {
+      "tag": "button",
+      "type": "submit",
+      "text": "",
+      "cls": "rounded-lg p-2 text-ink-600 hover:bg-ink",
+      "id": ""
+    },
+    {
+      "tag": "a",
+      "type": "",
+      "text": "Browse campaigns",
+      "cls": "inline-flex items-center gap-2 rounded-x",
+      "id": ""
+    },
+    {
+      "tag": "a",
+      "type": "",
+      "text": "Sponsor dashboard",
+      "cls": "inline-flex items-center gap-2 rounded-x",
+      "id": ""
+    },
+    {
+      "tag": "a",
+      "type": "",
+      "text": "Become a Sponsor",
+      "cls": "inline-flex items-center gap-2 rounded-x",
+      "id": ""
+    },
+    {
+      "tag": "a",
+      "type": "",
+      "text": "Community Fund",
+      "cls": "inline-flex items-center gap-2 rounded-x",
+      "id": ""
+    },
+    {
+      "tag": "a",
+      "type": "",
+      "text": "Open campaign",
+      "cls": "inline-flex w-full items-center justify-",
+      "id": ""
+    },
+    {
+      "tag": "a",
+      "type": "",
+      "text": "Open campaign",
+      "cls": "inline-flex w-full items-center justify-",
+      "id": ""
+    },
+    {
+      "tag": "a",
+      "type": "",
+      "text": "Open campaign",
+      "cls": "inline-flex w-full items-center justify-",
+      "id": ""
+    },
+    {
+      "tag": "a",
+      "type": "",
+      "text": "Open campaign",
+      "cls": "inline-flex w-full items-center justify-",
+      "id": ""
+    },
+    {
+      "tag": "a",
+      "type": "",
+      "text": "Open campaign",
+      "cls": "inline-flex w-full items-center justify-",
+      "id": ""
+    },
+    {
+      "tag": "a",
+      "type": "",
+      "text": "Open campaign",
+      "cls": "inline-flex w-full items-center justify-",
+      "id": ""
+    },
+    {
+      "tag": "input",
+      "type": "text",
+      "text": "e.g. Tariro Ncube",
+      "cls": "input",
+      "id": "learner-name"
+    },
+    {
+      "tag": "input",
+      "type": "text",
+      "text": "+263 77 000 0001",
+      "cls": "input",
+      "id": "learner-phone"
+    },
+    {
+      "tag": "button",
+      "type": "submit",
+      "text": "Continue",
+      "cls": "inline-flex items-center justify-center ",
+      "id": ""
+    },
+    {
+      "tag": "button",
+      "type": "button",
+      "text": "Use seeded demo learner (already passed)",
+      "cls": "inline-flex items-center justify-center ",
+      "id": ""
+    }
+  ],
+  "/campaigns/cmp_form3_maths_demo": [
+    {
+      "tag": "a",
+      "type": "",
+      "text": "EduRewardLearn. Prove. Unlock.",
+      "cls": "flex items-center gap-2.5",
+      "id": ""
+    },
+    {
+      "tag": "select",
+      "type": "select-one",
+      "text": "EnglishShonaNdebele",
+      "cls": "bg-transparent font-semibold outline-non",
+      "id": ""
+    },
+    {
+      "tag": "button",
+      "type": "submit",
+      "text": "",
+      "cls": "rounded-lg p-2 text-ink-600 hover:bg-ink",
+      "id": ""
+    },
+    {
+      "tag": "a",
+      "type": "",
+      "text": "All campaigns",
+      "cls": "mt-5 inline-flex items-center gap-1.5 te",
+      "id": ""
+    },
+    {
+      "tag": "input",
+      "type": "text",
+      "text": "e.g. Tariro Ncube",
+      "cls": "input",
+      "id": "learner-name"
+    },
+    {
+      "tag": "input",
+      "type": "text",
+      "text": "+263 77 000 0001",
+      "cls": "input",
+      "id": "learner-phone"
+    },
+    {
+      "tag": "button",
+      "type": "submit",
+      "text": "Continue",
+      "cls": "inline-flex items-center justify-center ",
+      "id": ""
+    },
+    {
+      "tag": "button",
+      "type": "button",
+      "text": "Use seeded demo learner (already passed)",
+      "cls": "inline-flex items-center justify-center ",
+      "id": ""
+    }
+  ],
+  "/downloads": [
+    {
+      "tag": "a",
+      "type": "",
+      "text": "EduRewardLearn. Prove. Unlock.",
+      "cls": "flex items-center gap-2.5",
+      "id": ""
+    },
+    {
+      "tag": "select",
+      "type": "select-one",
+      "text": "EnglishShonaNdebele",
+      "cls": "bg-transparent font-semibold outline-non",
+      "id": ""
+    },
+    {
+      "tag": "button",
+      "type": "submit",
+      "text": "",
+      "cls": "rounded-lg p-2 text-ink-600 hover:bg-ink",
+      "id": ""
+    },
+    {
+      "tag": "a",
+      "type": "",
+      "text": "Browse campaigns",
+      "cls": "inline-flex items-center rounded-xl bg-b",
+      "id": ""
+    },
+    {
+      "tag": "button",
+      "type": "submit",
+      "text": "Keep downloads on this device",
+      "cls": "inline-flex items-center justify-center ",
+      "id": ""
+    }
+  ],
+  "/my-rewards": [
+    {
+      "tag": "a",
+      "type": "",
+      "text": "EduRewardLearn. Prove. Unlock.",
+      "cls": "flex items-center gap-2.5",
+      "id": ""
+    },
+    {
+      "tag": "select",
+      "type": "select-one",
+      "text": "EnglishShonaNdebele",
+      "cls": "bg-transparent font-semibold outline-non",
+      "id": ""
+    },
+    {
+      "tag": "button",
+      "type": "submit",
+      "text": "",
+      "cls": "rounded-lg p-2 text-ink-600 hover:bg-ink",
+      "id": ""
+    },
+    {
+      "tag": "a",
+      "type": "",
+      "text": "Browse campaigns →",
+      "cls": "text-xs font-bold text-brand-700",
+      "id": ""
+    },
+    {
+      "tag": "input",
+      "type": "text",
+      "text": "e.g. Tariro Ncube",
+      "cls": "input",
+      "id": "learner-name"
+    },
+    {
+      "tag": "input",
+      "type": "text",
+      "text": "+263 77 000 0001",
+      "cls": "input",
+      "id": "learner-phone"
+    },
+    {
+      "tag": "button",
+      "type": "submit",
+      "text": "Continue",
+      "cls": "inline-flex items-center justify-center ",
+      "id": ""
+    },
+    {
+      "tag": "button",
+      "type": "button",
+      "text": "Use seeded demo learner (already passed)",
+      "cls": "inline-flex items-center justify-center ",
+      "id": ""
+    }
+  ],
+  "/community-fund": [
+    {
+      "tag": "a",
+      "type": "",
+      "text": "EduRewardLearn. Prove. Unlock.",
+      "cls": "flex items-center gap-2.5",
+      "id": ""
+    },
+    {
+      "tag": "select",
+      "type": "select-one",
+      "text": "EnglishShonaNdebele",
+      "cls": "bg-transparent font-semibold outline-non",
+      "id": ""
+    },
+    {
+      "tag": "button",
+      "type": "submit",
+      "text": "",
+      "cls": "rounded-lg p-2 text-ink-600 hover:bg-ink",
+      "id": ""
+    },
+    {
+      "tag": "input",
+      "type": "text",
+      "text": "5",
+      "cls": "input",
+      "id": "community-amount"
+    },
+    {
+      "tag": "input",
+      "type": "text",
+      "text": "",
+      "cls": "input",
+      "id": "community-name"
+    },
+    {
+      "tag": "input",
+      "type": "checkbox",
+      "text": "on",
+      "cls": "",
+      "id": ""
+    },
+    {
+      "tag": "select",
+      "type": "select-one",
+      "text": "General community fundMathematicsCombined ScienceG",
+      "cls": "input",
+      "id": "community-purpose"
+    },
+    {
+      "tag": "button",
+      "type": "submit",
+      "text": "Contribute · $5.00",
+      "cls": "inline-flex items-center justify-center ",
+      "id": ""
+    }
+  ],
+  "/become-a-sponsor": [
+    {
+      "tag": "a",
+      "type": "",
+      "text": "EduRewardLearn. Prove. Unlock.",
+      "cls": "flex items-center gap-2.5",
+      "id": ""
+    },
+    {
+      "tag": "select",
+      "type": "select-one",
+      "text": "EnglishShonaNdebele",
+      "cls": "bg-transparent font-semibold outline-non",
+      "id": ""
+    },
+    {
+      "tag": "button",
+      "type": "submit",
+      "text": "",
+      "cls": "rounded-lg p-2 text-ink-600 hover:bg-ink",
+      "id": ""
+    },
+    {
+      "tag": "input",
+      "type": "text",
+      "text": "",
+      "cls": "input",
+      "id": "sponsor-org"
+    },
+    {
+      "tag": "select",
+      "type": "select-one",
+      "text": "CompanyFoundationNGOSchool networkGovernment",
+      "cls": "input",
+      "id": "sponsor-type"
+    },
+    {
+      "tag": "input",
+      "type": "text",
+      "text": "",
+      "cls": "input",
+      "id": "sponsor-industry"
+    },
+    {
+      "tag": "input",
+      "type": "text",
+      "text": "",
+      "cls": "input",
+      "id": "sponsor-contact"
+    },
+    {
+      "tag": "input",
+      "type": "text",
+      "text": "",
+      "cls": "input",
+      "id": "sponsor-email"
+    },
+    {
+      "tag": "input",
+      "type": "text",
+      "text": "",
+      "cls": "input",
+      "id": "sponsor-phone"
+    },
+    {
+      "tag": "input",
+      "type": "text",
+      "text": "",
+      "cls": "input",
+      "id": "sponsor-website"
+    },
+    {
+      "tag": "input",
+      "type": "text",
+      "text": "",
+      "cls": "input",
+      "id": "sponsor-capacity"
+    },
+    {
+      "tag": "input",
+      "type": "checkbox",
+      "text": "on",
+      "cls": "",
+      "id": ""
+    },
+    {
+      "tag": "input",
+      "type": "checkbox",
+      "text": "on",
+      "cls": "",
+      "id": ""
+    },
+    {
+      "tag": "input",
+      "type": "checkbox",
+      "text": "on",
+      "cls": "",
+      "id": ""
+    },
+    {
+      "tag": "input",
+      "type": "checkbox",
+      "text": "on",
+      "cls": "",
+      "id": ""
+    },
+    {
+      "tag": "input",
+      "type": "checkbox",
+      "text": "on",
+      "cls": "",
+      "id": ""
+    },
+    {
+      "tag": "input",
+      "type": "checkbox",
+      "text": "on",
+      "cls": "",
+      "id": ""
+    },
+    {
+      "tag": "button",
+      "type": "submit",
+      "text": "Submit application",
+      "cls": "inline-flex items-center justify-center ",
+      "id": ""
+    },
+    {
+      "tag": "input",
+      "type": "text",
+      "text": "",
+      "cls": "input",
+      "id": "status-ref"
+    },
+    {
+      "tag": "input",
+      "type": "text",
+      "text": "",
+      "cls": "input",
+      "id": "status-email"
+    },
+    {
+      "tag": "button",
+      "type": "submit",
+      "text": "Check status",
+      "cls": "inline-flex items-center justify-center ",
+      "id": ""
+    }
+  ]
+}

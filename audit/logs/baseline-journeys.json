@@ -1,0 +1,128 @@
+[
+  {
+    "id": "J-L1",
+    "name": "Learner sign-in",
+    "pass": true,
+    "detail": "200"
+  },
+  {
+    "id": "J-L2",
+    "name": "Campaign detail + lesson available",
+    "pass": true,
+    "detail": "200 lesson=lsn_cells_intro"
+  },
+  {
+    "id": "J-L3",
+    "name": "Lesson completion recorded",
+    "pass": true,
+    "detail": "200"
+  },
+  {
+    "id": "J-L4",
+    "name": "PRE generated, no answer-key exposure",
+    "pass": true,
+    "detail": "200, 6 questions"
+  },
+  {
+    "id": "J-L5",
+    "name": "PRE submitted (server-scored)",
+    "pass": true,
+    "detail": "200 score 1/6"
+  },
+  {
+    "id": "J-L6",
+    "name": "POST passed → reward auto-issued (server-side eligibility)",
+    "pass": true,
+    "detail": "passed=true reward=ISSUED"
+  },
+  {
+    "id": "J-L7",
+    "name": "My Rewards lists the transaction",
+    "pass": true,
+    "detail": "1 reward(s)"
+  },
+  {
+    "id": "J-S1",
+    "name": "Sponsor dashboard (own campaigns only)",
+    "pass": true,
+    "detail": "200, 2 campaigns (geography belongs to the community fund sponsor)"
+  },
+  {
+    "id": "J-S2",
+    "name": "Campaign creation",
+    "pass": true,
+    "detail": "201 cmp_e097350dc83e4a20"
+  },
+  {
+    "id": "J-S3",
+    "name": "CSV report",
+    "pass": true,
+    "detail": "200 text/csv; charset=utf-8"
+  },
+  {
+    "id": "J-S4",
+    "name": "Cross-sponsor access blocked",
+    "pass": true,
+    "detail": "403 SPONSOR_SCOPE_DENIED"
+  },
+  {
+    "id": "J-C1",
+    "name": "Public contribution created (PENDING)",
+    "pass": true,
+    "detail": "201"
+  },
+  {
+    "id": "J-C2",
+    "name": "Confirmation → CONFIRMED",
+    "pass": true,
+    "detail": "200"
+  },
+  {
+    "id": "J-C3",
+    "name": "Allocation within confirmed funds",
+    "pass": true,
+    "detail": "201"
+  },
+  {
+    "id": "J-C4",
+    "name": "Purchase converts cents → MB and credits budget",
+    "pass": true,
+    "detail": "201 dataMb=1000 budget 7500→8500"
+  },
+  {
+    "id": "J-C5",
+    "name": "Duplicate purchase request ignored (no double credit)",
+    "pass": true,
+    "detail": "200 duplicate=true budget=8500"
+  },
+  {
+    "id": "J-R1",
+    "name": "TIMEOUT_AFTER claim → RECONCILIATION (budget retained)",
+    "pass": true,
+    "detail": "RECONCILIATION"
+  },
+  {
+    "id": "J-R2a",
+    "name": "Non-owning sponsor blocked from reconciling another sponsor’s transaction",
+    "pass": true,
+    "detail": "403 CAMPAIGN_NOT_OWNED"
+  },
+  {
+    "id": "J-R2",
+    "name": "Reconciliation confirms delivery without re-send",
+    "pass": true,
+    "detail": "200 → ISSUED, attempts=1"
+  },
+  {
+    "id": "J-R3",
+    "name": "Ledger timeline clean",
+    "pass": true,
+    "detail": "RESERVE → ISSUE_ATTEMPT → DELIVERY_CONFIRMED"
+  },
+  {
+    "id": "J-LANG",
+    "name": "Shona localisation served for campaign + lesson",
+    "pass": true,
+    "detail": "title=\"Chirongwa cheKudzidza Sainzi Yakasanganiswa cheFomu 3\" translationAvailable=true"
+  }
+]
